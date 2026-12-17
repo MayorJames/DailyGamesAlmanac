@@ -54,4 +54,8 @@ The almanac is licensed under the [GNU General Public License v3.0](LICENSE). Yo
 
 Most game entries and descriptions are adapted from [aukspot/dles](https://github.com/aukspot/dles), which is also GPL-3.0.
 
+- **Original work:** the game list and descriptions remain the copyright of the dles authors; see that repository for their notices.
+- **Changes made here:** this is a modified version. In December 2026 the list was rearranged and edited (entries regrouped, descriptions corrected) and this page, with its search, favorites and other features, was built around it.
+- **No warranty:** like the original, it is provided as is, without warranty of any kind, as the license sets out.
+
 Fonts: [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) and [Old Standard TT](https://fonts.google.com/specimen/Old+Standard+TT).
