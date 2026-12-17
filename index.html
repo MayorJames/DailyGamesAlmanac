@@ -94,11 +94,24 @@ html.s1{font-size:120%}html.s2{font-size:142%}
 .card b{font-size:1.1rem;overflow-wrap:anywhere}
 .what{flex:1;font-size:.85rem;color:var(--faded)}
 .card small{font-style:italic;font-size:.8rem;color:var(--faded)}
-.card.done a{opacity:.6}
+.card.done a{border-color:var(--faded)}.card.done b{color:var(--faded)}
 .card.done .pip::after{content:" \2713\FE0E";color:var(--gold)}
 @keyframes deal{from{opacity:0;transform:translateY(-14px) rotate(-4deg)}}
 #next{display:inline-block;margin:12px 0 2px;padding:6px 12px;border:1px solid var(--gold);color:var(--gold);text-decoration:none}
 #next.stamp{border-width:2px;transform:rotate(-2deg);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem}
+/* Favorites can be put in any order: drag a tile, or switch on Arrange for move buttons */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#next{margin-right:8px}#arr{margin-bottom:2px}
+#arr[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#how{margin:8px 0 0;color:var(--faded);font-style:italic;font-size:.9rem}
+#fav .game{cursor:grab;-webkit-user-select:none;user-select:none}
+#fav .game>a{-webkit-touch-callout:none}
+#fav .game.drag{position:relative;z-index:2;cursor:grabbing;border-color:var(--gold);box-shadow:0 6px 18px #000c;transform:scale(1.04);transition:transform .12s}
+.mv{display:none;flex:none;width:2.75rem;height:2.75rem;padding:0;background:none;border:0;border-left:1px solid var(--line);color:var(--ink);font:1rem/1 Georgia,serif;cursor:pointer}
+.mv:hover:enabled{background:var(--ink);color:var(--bg)}
+.mv:disabled{color:var(--line);cursor:default}
+#fav.arr .mv{display:block}
+#fav.arr .star,#fav.arr .info{display:none}
 #ledger>div{padding:12px 4px 16px;color:var(--faded)}
 #ledger p{margin:0 0 10px}
 #ledger a{color:var(--ink)}
@@ -107,12 +120,12 @@ html.s1{font-size:120%}html.s2{font-size:142%}
 .strip .l1{background:#b59d6840}.strip .l2{background:#b59d6890}.strip .l3{background:var(--gold)}
 /* On small screens the title fills the top, so the card icon floats in the bottom corner instead */
 @media (max-width:760px){body{padding-bottom:100px!important}#handbtn,#fontbtn{position:fixed;top:auto;bottom:16px;filter:drop-shadow(0 3px 6px #000)}#handbtn{right:16px}#fontbtn{left:16px;background:#26241f;border:1px solid var(--gold);border-radius:4px}#sizes{position:fixed;top:auto;bottom:82px;left:16px}.card a{min-height:0}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}.card a,#handbtn,#fontbtn{transition:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.card a,#handbtn,#fontbtn,#fav .game.drag{transition:none}}
 footer{margin-top:28px;padding-top:12px;border-top:3px double var(--line);color:var(--faded);font-style:italic;font-size:.85rem;text-align:center}
 footer p{margin:0 0 4px}
 footer a{color:inherit}
 /* Touch screens: larger star and ? buttons with room between them, and wider cards to hold them */
-@media (pointer:coarse){.games{grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}.game{min-height:3.4rem}.help{width:2.6rem;height:2.6rem;margin:0 .5rem 0 .25rem;font-size:1.25rem}.star{min-width:3.2rem;height:3.2rem;font-size:1.75rem}#q,#shut,#lucky{min-height:3rem}.mini{min-height:3rem;padding:5px 16px}}
+@media (pointer:coarse){.games{grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}.game{min-height:3.4rem}.help{width:2.6rem;height:2.6rem;margin:0 .5rem 0 .25rem;font-size:1.25rem}.star{min-width:3.2rem;height:3.2rem;font-size:1.75rem}.mv{width:3.2rem;height:3.2rem}#q,#shut,#lucky{min-height:3rem}.mini{min-height:3rem;padding:5px 16px}}
 @media (max-width:480px){body{padding:12px 10px 60px}#q{flex-basis:100px}#shut,#lucky{padding:8px}#shut{min-width:6.3em}.s1 #q,.s2 #q{flex-basis:100%}.s1 #shut,.s2 #shut,.s1 #lucky,.s2 #lucky{flex:1}.folder .folder{margin-left:12px}.folder h2{font-size:1.25rem}.folder .folder h2{font-size:1.05rem}}
 /* Wide windows: the category list sits in 2, 3, then 4 columns, and each category opens inside its own column */
 #all{column-gap:28px}
@@ -139,7 +152,8 @@ footer a{color:inherit}
 <main>
 <dialog id="hand" aria-label="Today&#x27;s hand"><h2>Today&#x27;s Hand</h2><ol id="cards"></ol><button class="mini" id="deal" type="button">Redeal</button></dialog>
 <details class="folder" id="fav" open><summary><h2>Favorites</h2><small>7</small></summary>
-<a id="next" hidden></a>
+<a id="next" hidden></a><button class="mini" id="arr" type="button" aria-pressed="false" aria-describedby="how" hidden>Arrange</button>
+<p id="how" hidden>Drag a tile to move it, or use its arrow buttons. On a touch screen, press and hold a tile, then drag. Escape cancels a drag.</p>
 <ul class="games"><li class="game"><a href="https://cluesbysam.com">Clues by Sam</a><details class="info"><summary class="help" aria-label="About Clues by Sam">?</summary><span>Deduce who is criminal or innocent in a grid of 20 people.</span></details></li>
 <li class="game"><a href="https://gisnep.com">Gisnep</a><details class="info"><summary class="help" aria-label="About Gisnep">?</summary><span>Solve the daily quote with the letters above each column.</span></details></li>
 <li class="game"><a href="https://globle-game.com">Globle</a><details class="info"><summary class="help" aria-label="About Globle">?</summary><span>Find the mystery country; the globe shows how close each guess is.</span></details></li>
@@ -1151,6 +1165,7 @@ footer a{color:inherit}
 <p id="sums"></p><div class="strip" id="strip"></div><p id="regulars"></p>
 <button class="mini" id="share" type="button">Copy today&#x27;s summary</button> <button class="mini" id="sync" type="button">Copy my favorites link</button>
 </div></details>
+<p id="say" class="sr" role="status"></p>
 </main>
 <footer>
 <p>A &#x2713;&#xFE0E; marks the games you have opened today. Favorites and check marks are kept in this browser only.</p>
@@ -1158,7 +1173,7 @@ footer a{color:inherit}
 </footer>
 <script>
 (function(){
-var SIZE='almanac-size',FAV='almanac-favorites',DAY='almanac-played',OPEN='almanac-favorites-open',LOG='almanac-log';
+var ORD='almanac-favorites-ordered',SIZE='almanac-size',FAV='almanac-favorites',DAY='almanac-played',OPEN='almanac-favorites-open',LOG='almanac-log';
 function all(el,s){return [].slice.call(el.querySelectorAll(s))}
 function link(r){return r.querySelector('a').getAttribute('href')}
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){}}
@@ -1175,6 +1190,9 @@ var text=rows.map(function(r){var u=link(r),t='',p=r.parentNode;names[u]=r.query
 var seed=all(fav,'.game>a').map(function(a){return a.getAttribute('href')}),favs=read(FAV);
 if(!Array.isArray(favs))favs=seed;
 favs=favs.filter(function(u){return D.hasOwnProperty(u)});
+// Favorites used to be shown A to Z; keep that as the starting order until this browser has arranged its own
+if(!read(ORD))favs.sort(function(a,b){return names[a].localeCompare(names[b])});
+function save(){write(FAV,favs);write(ORD,true)}
 if(read(OPEN)===false)fav.open=false;
 
 // Played today: opening a game checks it off until local midnight, and adds to the ledger's history
@@ -1216,7 +1234,7 @@ function wire(row){
  var u=link(row),b=row.querySelector('.help'),s=document.createElement('button');
  s.type='button';s.className='star';row.insertBefore(s,row.querySelector('.info'));
  s.addEventListener('click',function(){var i=favs.indexOf(u),at=fav.contains(row)?all(fav,'.star').indexOf(s):-1;
-  if(i<0)favs.push(u);else favs.splice(i,1);write(FAV,favs);hide();drawFavs();paint();
+  if(i<0)favs.push(u);else favs.splice(i,1);save();hide();drawFavs();paint();
   // A star removed inside Favorites takes its row with it, so hand keyboard focus to the next one
   if(at>-1){var left=all(fav,'.star');(left[Math.min(at,left.length-1)]||fav.querySelector('summary')).focus()}});
  if(hover){b.addEventListener('mousemove',function(e){show(b,e.clientX,e.clientY)});b.addEventListener('mouseleave',hide)}
@@ -1228,9 +1246,9 @@ function paint(){var done=favs.filter(function(u){return played.indexOf(u)>-1}).
   s.textContent=on?'★':'☆';s.setAttribute('aria-pressed',on);s.setAttribute('aria-label',(on?'Remove from':'Add to')+' favorites: '+a.textContent)});
  fav.querySelector('small').textContent=done?done+' of '+favs.length+' played':favs.length;
  all(document,'.card').forEach(function(c){c.classList.toggle('done',played.indexOf(link(c))>-1)});
- // Next up: the first favorite not yet played today, or a stamp once the whole list is done
- var order=favs.slice().sort(function(a,b){return names[a].localeCompare(names[b])}),left=order.filter(function(u){return played.indexOf(u)<0}),next=document.getElementById('next');
- next.hidden=!favs.length;next.className=left.length?'':'stamp';
+ // Next up: the first favorite, in your order, not yet played today, or a stamp once the whole list is done
+ var left=favs.filter(function(u){return played.indexOf(u)<0}),next=document.getElementById('next');
+ next.hidden=!favs.length;arr.hidden=favs.length<2;if(arr.hidden)arrange2(false);next.className=left.length?'':'stamp';
  if(left.length){next.href=left[0];next.textContent='Next up: '+names[left[0]]+' \u2192'}
  else{next.removeAttribute('href');next.textContent='Edition complete \u00b7 all '+favs.length+' played'}
  record();tally()}
@@ -1247,10 +1265,45 @@ function record(){var t=new Date(),best=0,cur=0,total=0,i,d,n,strip=document.get
  top.forEach(function(u,k){var a=el('a','',names[u]);a.href=u;if(k)reg.appendChild(document.createTextNode(', '));reg.appendChild(a);reg.appendChild(document.createTextNode(' ('+hist.games[u]+')'))});
  document.querySelector('#ledger small').textContent=run>1?run+'-day streak':''}
 function drawFavs(){var d=fav.querySelector('.games');d.textContent='';
- favs.slice().sort(function(a,b){return names[a].localeCompare(names[b])}).forEach(function(u){
+ favs.forEach(function(u,i){
   var src=rows.filter(function(r){return link(r)===u})[0];
-  var row=src.cloneNode(true),old=row.querySelector('.star');if(old)old.remove();row.hidden=false;d.appendChild(row);wire(row)});
+  var row=src.cloneNode(true),old=row.querySelector('.star');if(old)old.remove();row.hidden=false;row.querySelector('a').draggable=false;d.appendChild(row);wire(row);
+  [-1,1].forEach(function(by){var b=el('button','mv',by<0?'\u25C0\uFE0E':'\u25B6\uFE0E');b.type='button';b.disabled=by<0?!i:i===favs.length-1;
+   b.setAttribute('aria-label','Move '+names[u]+(by<0?' earlier':' later'));
+   b.addEventListener('click',function(){favs.splice(i,1);favs.splice(i+by,0,u);save();drawFavs();paint();told(u);
+    var bs=all(all(fav,'.game')[i+by],'.mv');(bs[by<0?0:1].disabled?bs[by<0?1:0]:bs[by<0?0:1]).focus()});row.appendChild(b)})});
  if(!favs.length){var m=document.createElement('li');m.id='empty';m.textContent='Tap a star on any game to add it here.';d.appendChild(m)}}
+
+// Arranging favorites. Dragging works at any time: a mouse drags at once, a finger after a press-and-hold so a swipe still scrolls.
+// The Arrange button swaps each tile's star and ? for move buttons, for keyboards and for anyone who would rather not drag.
+var grid=fav.querySelector('.games'),arr=document.getElementById('arr'),drag=null,hold=0,swallow=0;
+function say(t){var s=document.getElementById('say');s.textContent='';setTimeout(function(){s.textContent=t},60)}
+function told(u){say(names[u]+' moved to position '+(favs.indexOf(u)+1)+' of '+favs.length+'.')}
+function arrange2(on){fav.classList.toggle('arr',on);arr.setAttribute('aria-pressed',on);document.getElementById('how').hidden=!on}
+arr.addEventListener('click',function(){hide();arrange2(!fav.classList.contains('arr'))});
+function lift(){drag.on=true;drag.row.classList.add('drag');hide();if(drag.touch&&navigator.vibrate)navigator.vibrate(10)}
+function drop(){clearTimeout(hold);var d=drag;drag=null;if(!d||!d.on)return;
+ d.row.classList.remove('drag');swallow=Date.now();
+ var now=all(grid,'.game').map(link);if(now.join()!==favs.join()){favs=now;save();drawFavs();paint();told(link(d.row))}}
+grid.addEventListener('pointerdown',function(e){var row=e.target.closest('.game');
+ if(!row||drag||e.button||favs.length<2||e.target.closest('button,summary'))return;
+ drag={row:row,id:e.pointerId,x:e.clientX,y:e.clientY,touch:e.pointerType!=='mouse',on:false,last:null};
+ if(drag.touch)hold=setTimeout(function(){if(drag)lift()},350)});
+document.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.on){if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)<10)return;if(drag.touch){drop();return}lift()}
+ var over=document.elementFromPoint(e.clientX,e.clientY),t=over&&over.closest('.game');if(t&&!grid.contains(t))t=null;
+ // After two tiles trade places, wait for the pointer to leave that tile, or tiles of different heights would flip back and forth
+ if(t===drag.row||!t)drag.last=null;
+ else if(t!==drag.last){var rs=all(grid,'.game');grid.insertBefore(drag.row,rs.indexOf(t)>rs.indexOf(drag.row)?t.nextSibling:t);drag.last=t}
+ if(e.clientY<90)window.scrollBy(0,-14);else if(e.clientY>window.innerHeight-70)window.scrollBy(0,14)});
+// Escape puts a tile being dragged back where it was
+function undrag(){if(drag&&drag.on){clearTimeout(hold);drag=null;swallow=Date.now();drawFavs();paint();say('Move cancelled.')}}
+document.addEventListener('pointerup',drop);document.addEventListener('pointercancel',drop);
+grid.addEventListener('touchmove',function(e){if(drag&&drag.on&&e.cancelable)e.preventDefault()},{passive:false});
+grid.addEventListener('dragstart',function(e){e.preventDefault()});
+grid.addEventListener('contextmenu',function(e){if(drag&&drag.on)e.preventDefault()});
+// Letting go of a dragged tile must not also open its game
+document.addEventListener('click',function(e){if(Date.now()-swallow<400&&fav.contains(e.target)){e.preventDefault();e.stopPropagation()}},true);
 
 // Search: every word typed must match; folders show how many of their games do
 var q=document.getElementById('q'),count=document.getElementById('count'),none=document.getElementById('none'),shown=rows.length,before=null;
@@ -1273,8 +1326,7 @@ shut.addEventListener('click',function(){var open=!folders.some(function(f){retu
  folders.forEach(function(f){f.open=open});label();if(!open)settle(main)});
 document.addEventListener('toggle',function(e){if(e.target===fav)write(OPEN,fav.open);else label()},true);
 
-// Column layouts on test. V1: one column while a category is open, and the tapped heading moves up under the search bar.
-// V2: the categories are dealt into fixed columns, so each opens inside its own.
+// On wide windows the categories are dealt into fixed columns, so each opens inside its own
 var tops=folders.filter(function(f){return f.parentNode===main}),had=0;
 function arrange(){var w=window.innerWidth,n=w>=2000?4:w>=1500?3:w>=1000?2:1,per=Math.ceil(tops.length/n),i,c;
  if(n!==had){had=n;tops.forEach(function(f){main.appendChild(f)});all(main,'.col').forEach(function(c){c.remove()});main.classList.toggle('v2',n>1);
@@ -1291,7 +1343,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('.help'))hide
 document.addEventListener('auxclick',function(e){if(e.button===1)mark(e)});
 // "/" jumps to search, Escape clears it, Enter puts a phone's keyboard away
 document.addEventListener('keydown',function(e){
- if(e.key==='Escape'){hide();menu(false);if(e.target===q&&q.value){q.value='';filter()}}
+ if(e.key==='Escape'){hide();menu(false);undrag();if(e.target===q&&q.value){q.value='';filter()}}
  else if(e.key==='/'&&e.target!==q&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();q.focus();q.select()}
  else if(e.key==='Enter'&&e.target===q){if(!hover)q.blur();
   // On a computer, Enter opens the first match, like a launcher
@@ -1316,14 +1368,14 @@ document.getElementById('deal').addEventListener('click',function(){deal(Math.ra
 function copy(b,txt){function ok(){var was=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=was},1500)}
  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){window.prompt('Copy this:',txt)});else window.prompt('Copy this:',txt)}
 var here=location.href.split('#')[0];
-document.getElementById('share').addEventListener('click',function(){var order=favs.slice().sort(function(a,b){return names[a].localeCompare(names[b])});
+document.getElementById('share').addEventListener('click',function(){var order=favs;
  copy(this,'The Daily Games Almanac \u00b7 '+date+'\nFavorites: '+order.map(function(u){return played.indexOf(u)>-1?'\u2713':'\u00b7'}).join('')+' ('+order.filter(function(u){return played.indexOf(u)>-1}).length+' of '+order.length+')\nPlayed today: '+played.length+' \u00b7 Streak: '+run+(run===1?' day':' days')+'\n'+here)});
 document.getElementById('sync').addEventListener('click',function(){copy(this,here+'#favs='+favs.map(function(u){return fnv(u).toString(36)}).join('.'))});
 function adopt(){var m=/^#favs=([\w.]*)$/.exec(location.hash);if(!m)return;var ids={},got=[];
  rows.forEach(function(r){ids[fnv(link(r)).toString(36)]=link(r)});
  m[1].split('.').forEach(function(id){if(ids[id]&&got.indexOf(ids[id])<0)got.push(ids[id])});
  history.replaceState(null,'',here);
- if(got.length&&got.slice().sort().join()!==favs.slice().sort().join()&&window.confirm('Replace your '+favs.length+' favorites with the '+got.length+' in this link?')){favs=got;write(FAV,favs)}}
+ if(got.length&&got.join()!==favs.join()&&window.confirm(got.slice().sort().join()===favs.slice().sort().join()?'Put your favorites in the order from this link?':'Replace your '+favs.length+' favorites with the '+got.length+' in this link?')){favs=got;save()}}
 
 window.addEventListener('hashchange',function(){adopt();drawFavs();paint()});
 today();adopt();rows.forEach(wire);tools.hidden=handbtn.hidden=fontbtn.hidden=ledger.hidden=false;document.getElementById('note').remove();
