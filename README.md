@@ -41,8 +41,10 @@ Each game is one line inside a category's `<ul class="games">`:
 - **Counts:** the number beside each category is recounted when the page loads. The number written in the HTML is only what shows if the script does not run, so keep it roughly right.
 - **Starting favorites:** the Favorites block at the top of the file is what a first-time visitor gets. Once someone stars or unstars anything, their own list replaces it. Every link there must also appear in the category list.
 
-## Credits
+## License and credits
 
-Most game entries and descriptions are adapted from [aukspot/dles](https://github.com/aukspot/dles), which is licensed under GPL-3.0.
+The almanac is licensed under the [GNU General Public License v3.0](LICENSE). You are free to use, change and share it, as long as what you share stays under the same license with its source available.
+
+Most game entries and descriptions are adapted from [aukspot/dles](https://github.com/aukspot/dles), which is also GPL-3.0.
 
 Fonts: [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) and [Old Standard TT](https://fonts.google.com/specimen/Old+Standard+TT).
