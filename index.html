@@ -4,20 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Daily Games Almanac</title>
+<meta name="description" content="A searchable almanac of more than 800 daily web games: word, geography, trivia, music, math and more, sorted into groups with a short description of each. Star your favorites and see which ones you have played today.">
 <meta name="claude:search" content="A big, searchable almanac of about 800 daily web games (word, geography, trivia, music, math and more), sorted into collapsed groups with a hover or tap description for each. Dark, subdued old-newspaper look with a blackletter title. You can star favorites and collapse everything. Also called a daily puzzle list or Wordle-style game directory.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Daily Games Almanac">
+<meta property="og:description" content="More than 800 daily web games in one searchable list, with favorites and a check for what you have played today.">
+<meta name="theme-color" content="#1b1a18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%231b1a18'/%3E%3Cpath fill='%23b59d68' d='M50 10C50 10 14 40 14 62c0 13 9 21 20 21 6 0 11-2 14-7-1 8-4 13-9 16h22c-5-3-8-8-9-16 3 5 8 7 14 7 11 0 20-8 20-21C86 40 50 10 50 10z'/%3E%3C/svg%3E">
+<!-- Every link on the page opens in a new tab, so the almanac stays put while you play -->
+<base target="_blank">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=UnifrakturMaguntia&display=swap">
 <style>
 :root{--bg:#1b1a18;--box:#21201d;--ink:#c9c3b4;--faded:#928c7f;--line:#3d3a34;--gold:#b59d68;color-scheme:dark}
 *{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0 auto;max-width:1100px;padding:24px 18px 80px;background:var(--bg);color:var(--ink);font:16px/1.35 'Old Standard TT','Times New Roman',serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1{font-family:'UnifrakturMaguntia','Old English Text MT','Old Standard TT',serif;font-weight:400;text-align:center;font-size:2.4rem;font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;margin:0;padding:8px 0;border-top:3px double var(--line);border-bottom:1px solid var(--line)}
-#tools{text-align:center;padding:12px 0;margin-bottom:12px;border-bottom:3px double var(--line)}
-#bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-#q{flex:1 1 140px;max-width:420px;min-width:0;padding:8px 12px;background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit;-webkit-appearance:none;appearance:none}
-#shut{padding:8px 12px;background:none;color:var(--faded);border:1px solid var(--line);font:inherit;cursor:pointer}
-#count,#note{color:var(--faded);font-style:italic;font-size:.85rem;margin-top:6px;text-align:center}
+#count,#note,#none{color:var(--faded);font-style:italic;font-size:.85rem;text-align:center}
+#count{padding-top:8px}
+#count:empty{display:none}
 #note{margin:10px 0}
+#none{margin:24px 0}
+#tools{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 0 12px;margin-bottom:12px;background:var(--bg);border-bottom:3px double var(--line)}
+#q{flex:1 1 140px;max-width:420px;min-width:0;padding:8px 12px;background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:var(--faded);opacity:1}
+#shut,#lucky{display:flex;align-items:center;justify-content:center;padding:8px 12px;background:none;color:var(--faded);border:1px solid var(--line);font:inherit;text-decoration:none;cursor:pointer}
+#shut{min-width:6.8em}
+#shut:hover,#lucky:hover{color:var(--ink);border-color:var(--faded)}
 summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 summary::-webkit-details-marker{display:none}
 .folder>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 4px;border-bottom:1px solid var(--line)}
@@ -31,10 +47,14 @@ summary::-webkit-details-marker{display:none}
 .game{display:flex;flex-wrap:wrap;align-items:center;min-width:0;min-height:44px;background:var(--box);border:1px solid var(--line)}
 .game:hover{border-color:var(--faded)}
 .game>a,.game>a:visited{flex:1;min-width:0;color:var(--ink);text-decoration:none;padding:10px;overflow-wrap:anywhere}
-.game>a::before{content:"\2660\FE0E";color:var(--faded);margin-right:8px;font-size:.75rem}
-.game:nth-child(4n+2)>a::before{content:"\2665\FE0E"}
-.game:nth-child(4n+3)>a::before{content:"\2663\FE0E"}
-.game:nth-child(4n)>a::before{content:"\2666\FE0E"}
+/* The card suits are decoration: the second "content" gives them empty alt text so screen readers skip them */
+.game>a::before{content:"\2660\FE0E";content:"\2660\FE0E"/"";display:inline-block;width:.8rem;margin-right:6px;color:var(--faded);font-size:.75rem;text-align:center}
+.game:nth-child(4n+2)>a::before{content:"\2665\FE0E";content:"\2665\FE0E"/""}
+.game:nth-child(4n+3)>a::before{content:"\2663\FE0E";content:"\2663\FE0E"/""}
+.game:nth-child(4n)>a::before{content:"\2666\FE0E";content:"\2666\FE0E"/""}
+/* A game opened today trades its suit for a check mark */
+.game.done>a,.game.done>a:visited{color:var(--faded)}
+.game.done>a::before{content:"\2713\FE0E";content:"\2713\FE0E"/"Played today: ";color:var(--gold);font-size:.95rem}
 .info{flex:none}
 .info[open]{flex-basis:100%}
 .help{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:8px;border-radius:50%;border:1px solid var(--faded);background:none;color:var(--faded);font:12px/1 serif;cursor:help}
@@ -44,50 +64,35 @@ summary::-webkit-details-marker{display:none}
 .star[aria-pressed=true]{color:var(--gold)}
 #empty{grid-column:1/-1;color:var(--faded);font-style:italic}
 #tip{position:fixed;display:none;max-width:min(260px,calc(100vw - 16px));padding:8px 10px;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);box-shadow:0 4px 14px #0008;font-size:.9rem;pointer-events:none;z-index:9}
-@media (pointer:coarse){.help{width:30px;height:30px;font-size:15px}.star{min-width:44px;height:44px}#q,#shut{min-height:44px}}
-@media (max-width:480px){body{padding:12px 10px 60px}.folder .folder{margin-left:12px}.folder h2{font-size:1.25rem}.folder .folder h2{font-size:1.05rem}}
+footer{margin-top:28px;padding-top:12px;border-top:3px double var(--line);color:var(--faded);font-style:italic;font-size:.85rem;text-align:center}
+footer p{margin:0 0 4px}
+footer a{color:inherit}
+@media (pointer:coarse){.help{width:30px;height:30px;font-size:15px}.star{min-width:44px;height:44px}#q,#shut,#lucky{min-height:44px}}
+@media (max-width:480px){body{padding:12px 10px 60px}#q{flex-basis:100px}#shut,#lucky{padding:8px}#shut{min-width:6.3em}.folder .folder{margin-left:12px}.folder h2{font-size:1.25rem}.folder .folder h2{font-size:1.05rem}}
+/* On short screens (a phone held sideways) the search bar scrolls away instead of sticking */
+@media (max-height:520px){#tools{position:static}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<h1>The Daily Games Almanac</h1>
-<div id="tools" hidden><div id="bar"><input id="q" type="search" placeholder="Search games" aria-label="Search games or descriptions"><button id="shut" type="button">Collapse all</button></div><div id="count"></div></div>
-<div id="note">Preview mode: open in a web browser for search and favorite stars.</div>
-<details class="folder" id="fav"><summary><h2>Favorites</h2><small>29</small></summary>
-<ul class="games"><li class="game"><a href="https://bandle.app">Bandle</a><details class="info"><summary class="help" aria-label="About Bandle">?</summary><span>Name the song as instruments join one at a time.</span></details></li>
-<li class="game"><a href="https://bonedoggle.com">Bonedoggle</a><details class="info"><summary class="help" aria-label="About Bonedoggle">?</summary><span>Find the mystery bone by following connections in a 3D skeleton. Anatomy.</span></details></li>
-<li class="game"><a href="https://chronogram.chat">Chronogram</a><details class="info"><summary class="help" aria-label="About Chronogram">?</summary><span>Identify a historical figure recreated by AI.</span></details></li>
-<li class="game"><a href="https://chronophoto.app">Chronophoto</a><details class="info"><summary class="help" aria-label="About Chronophoto">?</summary><span>Guess the year a historical photo was taken.</span></details></li>
-<li class="game"><a href="https://cluesbysam.com">Clues by Sam</a><details class="info"><summary class="help" aria-label="About Clues by Sam">?</summary><span>Deduce who is criminal or innocent in a grid of 20 people.</span></details></li>
-<li class="game"><a href="https://framed.wtf">Framed</a><details class="info"><summary class="help" aria-label="About Framed">?</summary><span>Name the film from a still. Each miss reveals another frame.</span></details></li>
+<header><h1>The Daily Games Almanac</h1>
+<div id="note">Preview mode: open in a web browser for search and favorite stars.</div></header>
+<div id="count" role="status"></div>
+<div id="tools" role="search" hidden><input id="q" type="search" placeholder="Search games" aria-label="Search games, descriptions and categories" autocomplete="off" spellcheck="false" enterkeyhint="search"><a id="lucky" title="Open a random game">Random</a><button id="shut" type="button">Expand all</button></div>
+<main>
+<details class="folder" id="fav" open><summary><h2>Favorites</h2><small>7</small></summary>
+<ul class="games"><li class="game"><a href="https://cluesbysam.com">Clues by Sam</a><details class="info"><summary class="help" aria-label="About Clues by Sam">?</summary><span>Deduce who is criminal or innocent in a grid of 20 people.</span></details></li>
+<li class="game"><a href="https://gisnep.com">Gisnep</a><details class="info"><summary class="help" aria-label="About Gisnep">?</summary><span>Solve the daily quote with the letters above each column.</span></details></li>
 <li class="game"><a href="https://globle-game.com">Globle</a><details class="info"><summary class="help" aria-label="About Globle">?</summary><span>Find the mystery country; the globe shows how close each guess is.</span></details></li>
-<li class="game"><a href="https://guessthe.game">Guess the Game</a><details class="info"><summary class="help" aria-label="About Guess the Game">?</summary><span>Identify a video game from clues revealed as you miss.</span></details></li>
-<li class="game"><a href="https://humanbenchmark.com">Human Benchmark</a><details class="info"><summary class="help" aria-label="About Human Benchmark">?</summary><span>Short tests of reaction time, memory and more.</span></details></li>
 <li class="game"><a href="https://krillion.io">Krillion</a><details class="info"><summary class="help" aria-label="About Krillion">?</summary><span>Seven prompts a day. Rarer correct answers sink you deeper.</span></details></li>
-<li class="game"><a href="https://linxicon.com">Linxicon</a><details class="info"><summary class="help" aria-label="About Linxicon">?</summary><span>Link two random words through a chain of related meanings.</span></details></li>
-<li class="game"><a href="https://maptap.gg">MapTap</a><details class="info"><summary class="help" aria-label="About MapTap">?</summary><span>Tap cities and historic event sites on a map. Closer taps score more.</span></details></li>
-<li class="game"><a href="https://metazooa.com">Metazooa</a><details class="info"><summary class="help" aria-label="About Metazooa">?</summary><span>Find the mystery animal using clues from the tree of life.</span></details></li>
-<li class="game"><a href="https://moviegrid.io">Movie Grid</a><details class="info"><summary class="help" aria-label="About Movie Grid">?</summary><span>Fill a grid with answers that fit both movie clues.</span></details></li>
-<li class="game"><a href="https://neal.fun">Neal.fun</a><details class="info"><summary class="help" aria-label="About Neal.fun">?</summary><span>A collection of odd, interactive web toys and games.</span></details></li>
-<li class="game"><a href="https://novagator.base44.app">Novagator</a><details class="info"><summary class="help" aria-label="About Novagator">?</summary><span>Explore the night sky and identify stars and constellations. A prototype.</span></details></li>
-<li class="game"><a href="https://www.nytimes.com/games/connections">NYT Connections</a><details class="info"><summary class="help" aria-label="About NYT Connections">?</summary><span>Sort 16 words into four hidden groups.</span></details></li>
-<li class="game"><a href="https://www.nytimes.com/crosswords/game/mini">NYT Mini Crossword</a><details class="info"><summary class="help" aria-label="About NYT Mini Crossword">?</summary><span>A tiny crossword you can finish in a few minutes.</span></details></li>
-<li class="game"><a href="https://www.nytimes.com/games/pips">NYT Pips</a><details class="info"><summary class="help" aria-label="About NYT Pips">?</summary><span>Place dominoes so every colored region meets its rule.</span></details></li>
-<li class="game"><a href="https://www.nytimes.com/games/strands">NYT Strands</a><details class="info"><summary class="help" aria-label="About NYT Strands">?</summary><span>A themed word search with one longer word that ties it together.</span></details></li>
-<li class="game"><a href="https://poeltl.nbpa.com">Poeltl</a><details class="info"><summary class="help" aria-label="About Poeltl">?</summary><span>Guess the mystery NBA player from clues like team and position.</span></details></li>
-<li class="game"><a href="https://rankdle.com">Rankdle</a><details class="info"><summary class="help" aria-label="About Rankdle">?</summary><span>Watch a gameplay clip and guess the player&#x27;s competitive rank.</span></details></li>
-<li class="game"><a href="https://spellcheckgame.com">Spellcheck</a><details class="info"><summary class="help" aria-label="About Spellcheck">?</summary><span>Listen to a word and spell it. New puzzles daily.</span></details></li>
+<li class="game"><a href="https://www.nytimes.com/games/wordle/index.html">NYT Wordle</a><details class="info"><summary class="help" aria-label="About NYT Wordle">?</summary><span>Guess the 5-letter word in six or fewer attempts.</span></details></li>
 <li class="game"><a href="https://www.sporcle.com">Sporcle</a><details class="info"><summary class="help" aria-label="About Sporcle">?</summary><span>A huge library of timed quizzes on almost any topic.</span></details></li>
-<li class="game"><a href="https://spotle.io">Spotle</a><details class="info"><summary class="help" aria-label="About Spotle">?</summary><span>Guess the mystery music artist from clues like genre and debut year.</span></details></li>
-<li class="game"><a href="https://www.thatquiz.org">ThatQuiz</a><details class="info"><summary class="help" aria-label="About ThatQuiz">?</summary><span>Practice quizzes in math and other school subjects.</span></details></li>
-<li class="game"><a href="https://timeguessr.com">TimeGuessr</a><details class="info"><summary class="help" aria-label="About TimeGuessr">?</summary><span>Guess where and when a photo was taken.</span></details></li>
-<li class="game"><a href="https://www.timestables.com">Times Tables</a><details class="info"><summary class="help" aria-label="About Times Tables">?</summary><span>Multiplication practice with games and speed tests.</span></details></li>
 <li class="game"><a href="https://travle.earth">Travle</a><details class="info"><summary class="help" aria-label="About Travle">?</summary><span>Connect two countries by naming the countries on a route between them.</span></details></li></ul>
 </details>
 <div id="all">
 <details class="folder"><summary><h2>Words</h2><small>250</small></summary>
 <details class="folder"><summary><h2>Crosswords</h2><small>21</small></summary>
-<ul class="games"><li class="game"><a href="https://7littlewords.com/7lw">7 Little Words</a><details class="info"><summary class="help" aria-label="About 7 Little Words">?</summary><span>Combine tiles to create words matching the clues, 5 rounds everyday</span></details></li>
+<ul class="games"><li class="game"><a href="https://7littlewords.com/7lw">7 Little Words</a><details class="info"><summary class="help" aria-label="About 7 Little Words">?</summary><span>Combine tiles to create words matching the clues, 5 rounds everyday.</span></details></li>
 <li class="game"><a href="https://crosshare.org">Crosshare</a><details class="info"><summary class="help" aria-label="About Crosshare">?</summary><span>Daily mini crossword from an open-source community of crossword makers.</span></details></li>
 <li class="game"><a href="https://crossherd.clevergoat.com">Crossherd</a><details class="info"><summary class="help" aria-label="About Crossherd">?</summary><span>A daily mini crossword from Clever Goat.</span></details></li>
 <li class="game"><a href="https://crosswordclub.com/puzzles/">Crossword Club Daily</a><details class="info"><summary class="help" aria-label="About Crossword Club Daily">?</summary><span>Daily crossword by the Crossword Club.</span></details></li>
@@ -95,7 +100,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://www.latimes.com/games/daily-crossword">LA Times Crossword</a><details class="info"><summary class="help" aria-label="About LA Times Crossword">?</summary><span>Solve today&#x27;s crossword from the Los Angeles Times.</span></details></li>
 <li class="game"><a href="https://www.latimes.com/games/mini-crossword">LA Times Mini</a><details class="info"><summary class="help" aria-label="About LA Times Mini">?</summary><span>A daily mini crossword from the Los Angeles Times.</span></details></li>
 <li class="game"><a href="https://lex.games/lexicogs/">Lex.Games - Lexicogs</a><details class="info"><summary class="help" aria-label="About Lex.Games - Lexicogs">?</summary><span>Solve today&#x27;s clues by combining blocks of letters. Like the game 7 Little Words.</span></details></li>
-<li class="game"><a href="https://lex.games/mini/">Lex.Games - Mini Crossword</a><details class="info"><summary class="help" aria-label="About Lex.Games - Mini Crossword">?</summary><span>A daily mini crossword from Lex.Games</span></details></li>
+<li class="game"><a href="https://lex.games/mini/">Lex.Games - Mini Crossword</a><details class="info"><summary class="help" aria-label="About Lex.Games - Mini Crossword">?</summary><span>A daily mini crossword from Lex.Games.</span></details></li>
 <li class="game"><a href="https://www.nytimes.com/crosswords/game/mini">NYT Mini Crossword</a><details class="info"><summary class="help" aria-label="About NYT Mini Crossword">?</summary><span>A tiny crossword you can finish in a few minutes.</span></details></li>
 <li class="game"><a href="https://www.puzzmo.com/play/crossword">Puzzmo - Crossword</a><details class="info"><summary class="help" aria-label="About Puzzmo - Crossword">?</summary><span>Crosswords without getting stuck.</span></details></li>
 <li class="game"><a href="https://spaceword.org">SpaceWord</a><details class="info"><summary class="help" aria-label="About SpaceWord">?</summary><span>Create crosswords using all letters, using as little space as possible.</span></details></li>
@@ -106,7 +111,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://tiledwords.com">Tiled Words</a><details class="info"><summary class="help" aria-label="About Tiled Words">?</summary><span>Move and rotate tiles to find clues, connect words, and rebuild a broken crossword.</span></details></li>
 <li class="game"><a href="https://games.usatoday.com/games/uclick-unolingo">Unolingo</a><details class="info"><summary class="help" aria-label="About Unolingo">?</summary><span>Solve the clueless crossword by using each letter of the English alphabet exactly once.</span></details></li>
 <li class="game"><a href="https://www.vox.com/21523212/crossword-puzzles-free-daily-printable">Vox Daily Crossword</a><details class="info"><summary class="help" aria-label="About Vox Daily Crossword">?</summary><span>A free daily crossword from Vox, skips Sundays.</span></details></li>
-<li class="game"><a href="https://www.washingtonpost.com/games/crossword/">Washington Post Crossword</a><details class="info"><summary class="help" aria-label="About Washington Post Crossword">?</summary><span>A daily crossword from the Washington Post</span></details></li>
+<li class="game"><a href="https://www.washingtonpost.com/games/crossword/">Washington Post Crossword</a><details class="info"><summary class="help" aria-label="About Washington Post Crossword">?</summary><span>A daily crossword from the Washington Post.</span></details></li>
 <li class="game"><a href="https://wordcrux.com">Wordcrux</a><details class="info"><summary class="help" aria-label="About Wordcrux">?</summary><span>A mini crossword puzzle, but don&#x27;t make too many wrong guesses.</span></details></li></ul>
 </details>
 <details class="folder"><summary><h2>Cryptics and Codes</h2><small>9</small></summary>
@@ -130,7 +135,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://spellcheck.xyz">Spellcheck</a><details class="info"><summary class="help" aria-label="About Spellcheck">?</summary><span>Spell the words correctly after listening to them.</span></details></li>
 <li class="game"><a href="https://spelliegame.com">Spellie</a><details class="info"><summary class="help" aria-label="About Spellie">?</summary><span>Wordle for young spellers with 3 difficulty modes.</span></details></li>
 <li class="game"><a href="https://lessgames.com/spellingbee">Spelling Bee (Lessgames)</a><details class="info"><summary class="help" aria-label="About Spelling Bee (Lessgames)">?</summary><span>Spell the words based on their pronunciation. Optionally get a definition or use it in a sentence.</span></details></li>
-<li class="game"><a href="https://www.ted.com/games/spellcheck">TED - Spellcheck</a><details class="info"><summary class="help" aria-label="About TED - Spellcheck">?</summary><span>Daily spelling challenges made in collaboration with Spellcheck.xyz</span></details></li>
+<li class="game"><a href="https://www.ted.com/games/spellcheck">TED - Spellcheck</a><details class="info"><summary class="help" aria-label="About TED - Spellcheck">?</summary><span>Daily spelling challenges made in collaboration with Spellcheck.xyz.</span></details></li>
 <li class="game"><a href="https://bennw.github.io/werdel/#daily">werdel</a><details class="info"><summary class="help" aria-label="About werdel">?</summary><span>Wordle except you&#x27;re guessing based on the word&#x27;s pronunciation as represented by the International Phonetic Alphabet (IPA).</span></details></li></ul>
 </details>
 <details class="folder"><summary><h2>Wordle Multi-Board</h2><small>17</small></summary>
@@ -184,7 +189,7 @@ summary::-webkit-details-marker{display:none}
 <details class="folder"><summary><h2>Word Ladders</h2><small>14</small></summary>
 <ul class="games"><li class="game"><a href="https://puzzletrail.games/puzzles/chainagram">Chainagram</a><details class="info"><summary class="help" aria-label="About Chainagram">?</summary><span>Make a chain linking two words together by changing one letter and making an anagram at each step.</span></details></li>
 <li class="game"><a href="https://craftword.game">CraftWord</a><details class="info"><summary class="help" aria-label="About CraftWord">?</summary><span>Get from the starting word to the ending word in as few words as possible. At each step you can either add a letter, remove a letter, change a letter, or rearrange letters.</span></details></li>
-<li class="game"><a href="https://flipple.clevergoat.com">Flipple</a><details class="info"><summary class="help" aria-label="About Flipple">?</summary><span>Transform the starting word to the target word by changing one letter at a time</span></details></li>
+<li class="game"><a href="https://flipple.clevergoat.com">Flipple</a><details class="info"><summary class="help" aria-label="About Flipple">?</summary><span>Transform the starting word to the target word by changing one letter at a time.</span></details></li>
 <li class="game"><a href="https://www.linkedin.com/games/crossclimb">LinkedIn - Crossclimb</a><details class="info"><summary class="help" aria-label="About LinkedIn - Crossclimb">?</summary><span>Guess the words that fit the clues, then rearrange to create a word ladder. Does not require a LinkedIn account.</span></details></li>
 <li class="game"><a href="https://raddle.quest">RADDLE</a><details class="info"><summary class="help" aria-label="About RADDLE">?</summary><span>Solve the word ladder by transforming each word in some way, with the scrambled clues as guidance.</span></details></li>
 <li class="game"><a href="https://www.sporcle.com/steps/play">Sporcle - Steps</a><details class="info"><summary class="help" aria-label="About Sporcle - Steps">?</summary><span>A word ladder puzzle where the first and last words together form a phrase.</span></details></li>
@@ -313,7 +318,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://nibble.games/swapple/swapple-easy.html">Swapple</a><details class="info"><summary class="help" aria-label="About Swapple">?</summary><span>Swap letters such that every row and column is a word.</span></details></li>
 <li class="game"><a href="https://wafflegame.net/daily">Waffle</a><details class="info"><summary class="help" aria-label="About Waffle">?</summary><span>Swap letters to create words both horizontally and vertically. Seems to have been made before Word Waffle.</span></details></li>
 <li class="game"><a href="https://wordbox.game">Word Box</a><details class="info"><summary class="help" aria-label="About Word Box">?</summary><span>Swap letters until each row and column forms a valid word.</span></details></li>
-<li class="game"><a href="https://wordgrid.clevergoat.com">Word Grid</a><details class="info"><summary class="help" aria-label="About Word Grid">?</summary><span>Fill the cells in the grid with words matching the criteria of both their row and column</span></details></li>
+<li class="game"><a href="https://wordgrid.clevergoat.com">Word Grid</a><details class="info"><summary class="help" aria-label="About Word Grid">?</summary><span>Fill the cells in the grid with words matching the criteria of both their row and column.</span></details></li>
 <li class="game"><a href="https://wordwaffle.org">Word Waffle</a><details class="info"><summary class="help" aria-label="About Word Waffle">?</summary><span>Swap letters to create words both horizontally and vertically.</span></details></li>
 <li class="game"><a href="https://www.wordamid.com">Wordamid</a><details class="info"><summary class="help" aria-label="About Wordamid">?</summary><span>Solve the daily word pyramid by guessing words of increasing length.</span></details></li></ul>
 </details>
@@ -383,7 +388,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://vexle.org">Vexle</a><details class="info"><summary class="help" aria-label="About Vexle">?</summary><span>Draw the country flag from memory.</span></details></li></ul>
 </details>
 <details class="folder"><summary><h2>Photo and Satellite Guessing</h2><small>16</small></summary>
-<ul class="games"><li class="game"><a href="https://ballotblocks.com">Ballot Blocks</a><details class="info"><summary class="help" aria-label="About Ballot Blocks">?</summary><span>Guess how the neighborhood voted in the U.S. 2024 presidential election based on how it appears on Google Streetview</span></details></li>
+<ul class="games"><li class="game"><a href="https://ballotblocks.com">Ballot Blocks</a><details class="info"><summary class="help" aria-label="About Ballot Blocks">?</summary><span>Guess how the neighborhood voted in the U.S. 2024 presidential election based on how it appears on Google Streetview.</span></details></li>
 <li class="game"><a href="https://geonections.com">Geonections</a><details class="info"><summary class="help" aria-label="About Geonections">?</summary><span>Connections but you group countries based on StreetView images.</span></details></li>
 <li class="game"><a href="https://www.landmarkdgame.com">Landmarkd</a><details class="info"><summary class="help" aria-label="About Landmarkd">?</summary><span>Guess the daily landmark based on a zoomed-in picture.</span></details></li>
 <li class="game"><a href="https://www.landmarkr.app">Landmarkr</a><details class="info"><summary class="help" aria-label="About Landmarkr">?</summary><span>Name the place in the world based on the given pictures.</span></details></li>
@@ -553,7 +558,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://mazele.io">Mazele</a><details class="info"><summary class="help" aria-label="About Mazele">?</summary><span>Guess the correct maze path in the grid in 6 tries or less.</span></details></li>
 <li class="game"><a href="https://murdle.com">Murdle</a><details class="info"><summary class="help" aria-label="About Murdle">?</summary><span>Solve today&#x27;s murder-mystery logic puzzle.</span></details></li>
 <li class="game"><a href="https://nibble.games/noggle/noggle.html">Noggle</a><details class="info"><summary class="help" aria-label="About Noggle">?</summary><span>A daily logic puzzle with a touch of learning and trivia.</span></details></li>
-<li class="game"><a href="https://parlorbox.com/">Parlorbox</a><details class="info"><summary class="help" aria-label="About Parlorbox">?</summary><span>Logic puzzle game based on the Parlor room puzzle from Blue Prince</span></details></li>
+<li class="game"><a href="https://parlorbox.com/">Parlorbox</a><details class="info"><summary class="help" aria-label="About Parlorbox">?</summary><span>Logic puzzle game based on the Parlor room puzzle from Blue Prince.</span></details></li>
 <li class="game"><a href="https://magicalferry.com">The Magical Ferry</a><details class="info"><summary class="help" aria-label="About The Magical Ferry">?</summary><span>Move every passenger and their items across the water using the magical ferry. Some passengers and items do not get along.</span></details></li>
 <li class="game"><a href="https://www.zebrapuzzles.com">Zebra Puzzles</a><details class="info"><summary class="help" aria-label="About Zebra Puzzles">?</summary><span>A collection of 5 daily logic puzzles of increasing difficulty.</span></details></li></ul>
 </details>
@@ -592,7 +597,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://redactle.net">Redactle</a><details class="info"><summary class="help" aria-label="About Redactle">?</summary><span>Guess the Wikipedia article by its content with keywords redacted.</span></details></li>
 <li class="game"><a href="https://www.britannica.com/games/revealed">Revealed</a><details class="info"><summary class="help" aria-label="About Revealed">?</summary><span>Guess the daily topic based on its description with redacted words.</span></details></li>
 <li class="game"><a href="https://www.ted.com/games/cheat-sheet">TED - Cheat Sheet</a><details class="info"><summary class="help" aria-label="About TED - Cheat Sheet">?</summary><span>Answer today&#x27;s redacted question by investigating each of the clues.</span></details></li>
-<li class="game"><a href="https://www.thewikigamedaily.com">The Wiki Game Daily</a><details class="info"><summary class="help" aria-label="About The Wiki Game Daily">?</summary><span>Race from one Wikipedia page to the target page using as few links as possible</span></details></li></ul>
+<li class="game"><a href="https://www.thewikigamedaily.com">The Wiki Game Daily</a><details class="info"><summary class="help" aria-label="About The Wiki Game Daily">?</summary><span>Race from one Wikipedia page to the target page using as few links as possible.</span></details></li></ul>
 </details>
 <details class="folder"><summary><h2>Rankings and Top Lists</h2><small>9</small></summary>
 <ul class="games"><li class="game"><a href="https://www.centumth.com">Centumth</a><details class="info"><summary class="help" aria-label="About Centumth">?</summary><span>Guess the items ranked closest to #100 in today&#x27;s category.</span></details></li>
@@ -733,7 +738,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://www.musicvidle.com">MusicVidle</a><details class="info"><summary class="help" aria-label="About MusicVidle">?</summary><span>Guess the song based on selected frames from its music video.</span></details></li>
 <li class="game"><a href="https://lessgames.com/songless">Songless</a><details class="info"><summary class="help" aria-label="About Songless">?</summary><span>Guess the song from listening to small parts of it.</span></details></li>
 <li class="game"><a href="https://www.techyonic.co/swiftle">Swiftle</a><details class="info"><summary class="help" aria-label="About Swiftle">?</summary><span>Listen to the clip and guess the Taylor Swift song.</span></details></li>
-<li class="game"><a href="https://www.vgbandle.app">Video Game Bandle</a><details class="info"><summary class="help" aria-label="About Video Game Bandle">?</summary><span>Guess the video game and song played by the MIDI band</span></details></li></ul>
+<li class="game"><a href="https://www.vgbandle.app">Video Game Bandle</a><details class="info"><summary class="help" aria-label="About Video Game Bandle">?</summary><span>Guess the video game and song played by the MIDI band.</span></details></li></ul>
 </details>
 <details class="folder"><summary><h2>Artists, Covers and Ear Training</h2><small>13</small></summary>
 <ul class="games"><li class="game"><a href="https://beatdle.fun">Beatdle</a><details class="info"><summary class="help" aria-label="About Beatdle">?</summary><span>Recreate the drum beat on the sequencer after listening to it.</span></details></li>
@@ -796,7 +801,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://www.tf2dle.com">TF2dle</a><details class="info"><summary class="help" aria-label="About TF2dle">?</summary><span>Guess the Team Fortress 2 weapon, map, cosmetic or unusual effect based on attributes.</span></details></li>
 <li class="game"><a href="https://tftdle.gg/classic">TFTdle</a><details class="info"><summary class="help" aria-label="About TFTdle">?</summary><span>Daily games related to Teamfight Tactics.</span></details></li>
 <li class="game"><a href="https://valodle.eu">Valodle</a><details class="info"><summary class="help" aria-label="About Valodle">?</summary><span>Test your Valorant knowledge in these daily games.</span></details></li>
-<li class="game"><a href="https://wardlegame.com/">Wardle</a><details class="info"><summary class="help" aria-label="About Wardle">?</summary><span>A collection of daily games related to War Thunder</span></details></li>
+<li class="game"><a href="https://wardlegame.com/">Wardle</a><details class="info"><summary class="help" aria-label="About Wardle">?</summary><span>A collection of daily games related to War Thunder.</span></details></li>
 <li class="game"><a href="https://www.wowdle.app">Wowdle</a><details class="info"><summary class="help" aria-label="About Wowdle">?</summary><span>A collection of daily games related to World of Warcraft.</span></details></li></ul>
 </details>
 <details class="folder"><summary><h2>Card and Roguelike Games</h2><small>11</small></summary>
@@ -989,7 +994,7 @@ summary::-webkit-details-marker{display:none}
 <li class="game"><a href="https://scrokkle.io/daily">Scrokkdle</a><details class="info"><summary class="help" aria-label="About Scrokkdle">?</summary><span>Build connected Poker hands on the board using the tiles given to you. Like Poker mixed with Scrabble.</span></details></li>
 <li class="game"><a href="https://edhrec.com/games/spellify">Spellify</a><details class="info"><summary class="help" aria-label="About Spellify">?</summary><span>Guess the daily card from Magic The Gathering after choosing up to 10 letters to reveal.</span></details></li>
 <li class="game"><a href="https://sudoker.io">Sudoker</a><details class="info"><summary class="help" aria-label="About Sudoker">?</summary><span>Rearrange the cards to create better Poker hands and maximize scores across rows and columns.</span></details></li>
-<li class="game"><a href="https://www.ygodle.net/">YGOdle</a><details class="info"><summary class="help" aria-label="About YGOdle">?</summary><span>A collection of daily guessing games based on the card game &#x27;Yu-Gi-Oh!&#x27;</span></details></li></ul>
+<li class="game"><a href="https://www.ygodle.net/">YGOdle</a><details class="info"><summary class="help" aria-label="About YGOdle">?</summary><span>A collection of daily guessing games based on the card game &#x27;Yu-Gi-Oh!&#x27;.</span></details></li></ul>
 </details>
 </details>
 <details class="folder"><summary><h2>Arcade</h2><small>10</small></summary>
@@ -1082,57 +1087,114 @@ summary::-webkit-details-marker{display:none}
 </details>
 </details>
 </div>
+<p id="none" hidden>No games match.</p>
+</main>
+<footer>
+<p>A &#x2713;&#xFE0E; marks the games you have opened today. Favorites and check marks are kept in this browser only.</p>
+<p>Most entries and descriptions are adapted from <a href="https://github.com/aukspot/dles">aukspot/dles</a> (GPL-3.0). This page is under the <a href="https://github.com/MayorJames/DailyGamesAlmanac/blob/main/LICENSE">same license</a>, with its <a href="https://github.com/MayorJames/DailyGamesAlmanac">source on GitHub</a>.</p>
+</footer>
 <script>
 (function(){
-var KEY='almanac-favorites';
+var FAV='almanac-favorites',DAY='almanac-played',OPEN='almanac-favorites-open';
 function all(el,s){return [].slice.call(el.querySelectorAll(s))}
-var main=document.getElementById('all'),fav=document.getElementById('fav'),D={},names={};
-all(main,'.game').forEach(function(r){var a=r.querySelector('a'),u=a.getAttribute('href');names[u]=a.textContent;D[u]=r.querySelector('.info>span').textContent});
-var seed=all(fav,'.game>a').map(function(a){return a.getAttribute('href')});
-var favs;try{favs=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+function link(r){return r.querySelector('a').getAttribute('href')}
+function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){}}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function plain(s){s=s.toLowerCase();return s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s}
+var main=document.getElementById('all'),fav=document.getElementById('fav'),tools=document.getElementById('tools');
+var rows=all(main,'.game'),folders=all(main,'.folder'),D={},names={};
+// Search looks through each game's name, its description and the titles of the folders it sits in
+var text=rows.map(function(r){var u=link(r),t='',p=r.parentNode;names[u]=r.querySelector('a').textContent;D[u]=r.querySelector('.info>span').textContent;
+ for(;p!==main;p=p.parentNode)if(p.className==='folder')t+=' '+p.querySelector('h2').textContent;
+ return plain(names[u]+' '+D[u]+t)});
+
+// Favorites: the list in the HTML is only the starting set, replaced by whatever this browser has saved
+var seed=all(fav,'.game>a').map(function(a){return a.getAttribute('href')}),favs=read(FAV);
 if(!Array.isArray(favs))favs=seed;
 favs=favs.filter(function(u){return D.hasOwnProperty(u)});
+if(read(OPEN)===false)fav.open=false;
+
+// Played today: opening a game checks it off until local midnight
+var day,date,played;
+function today(){var d=new Date(),p=read(DAY)||{};day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+ date=d.toLocaleDateString(/^en/.test(navigator.language)?navigator.language:'en-US',{weekday:'long',month:'long',day:'numeric'});
+ played=p.day===day&&Array.isArray(p.urls)?p.urls:[]}
+function mark(e){var a=e.target.closest('a'),u=a&&a.getAttribute('href');if(!D.hasOwnProperty(u))return;
+ today();if(played.indexOf(u)<0){played.push(u);write(DAY,{day:day,urls:played})}paint()}
+
+// Description tooltip: follows the mouse on hover, pins on tap or click
 var tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
 var pinned=null;
 function place(x,y){var w=tip.offsetWidth,h=tip.offsetHeight,W=document.documentElement.clientWidth,H=window.innerHeight;
  var l=x+14,t=y+16;if(l+w>W-8)l=x-w-14;if(t+h>H-8)t=y-h-12;tip.style.left=Math.max(8,Math.min(l,W-w-8))+'px';tip.style.top=Math.max(8,t)+'px'}
-function show(b,x,y){tip.textContent=D[b.closest('.game').querySelector('a').getAttribute('href')];tip.style.display='block';
+function show(b,x,y){tip.textContent=D[link(b.closest('.game'))];tip.style.display='block';
  if(x==null){var r=b.getBoundingClientRect();x=r.right;y=r.bottom}place(x,y)}
 function hide(){tip.style.display='none';pinned=null}
 var hover=window.matchMedia('(hover:hover)').matches;
+
 function wire(row){
- var u=row.querySelector('a').getAttribute('href'),b=row.querySelector('.help'),s=document.createElement('button');
+ var u=link(row),b=row.querySelector('.help'),s=document.createElement('button');
  s.type='button';s.className='star';row.insertBefore(s,row.querySelector('.info'));
- s.addEventListener('click',function(){var i=favs.indexOf(u);if(i<0)favs.push(u);else favs.splice(i,1);
-  try{localStorage.setItem(KEY,JSON.stringify(favs))}catch(e){}hide();drawFavs();paint()});
+ s.addEventListener('click',function(){var i=favs.indexOf(u),at=fav.contains(row)?all(fav,'.star').indexOf(s):-1;
+  if(i<0)favs.push(u);else favs.splice(i,1);write(FAV,favs);hide();drawFavs();paint();
+  // A star removed inside Favorites takes its row with it, so hand keyboard focus to the next one
+  if(at>-1){var left=all(fav,'.star');(left[Math.min(at,left.length-1)]||fav.querySelector('summary')).focus()}});
  if(hover){b.addEventListener('mousemove',function(e){show(b,e.clientX,e.clientY)});b.addEventListener('mouseleave',hide)}
  b.addEventListener('click',function(e){e.preventDefault();if(pinned===b){hide();return}show(b);pinned=b});
  b.addEventListener('blur',hide)}
-function paint(){all(document,'.game').forEach(function(r){var a=r.querySelector('a'),s=r.querySelector('.star'),on=favs.indexOf(a.getAttribute('href'))>-1;
- s.textContent=on?'★':'☆';s.setAttribute('aria-pressed',on);s.setAttribute('aria-label',(on?'Remove from':'Add to')+' favorites: '+a.textContent)})}
+function paint(){var done=favs.filter(function(u){return played.indexOf(u)>-1}).length;
+ all(document,'.game').forEach(function(r){var a=r.querySelector('a'),u=a.getAttribute('href'),s=r.querySelector('.star'),on=favs.indexOf(u)>-1;
+  r.classList.toggle('done',played.indexOf(u)>-1);
+  s.textContent=on?'★':'☆';s.setAttribute('aria-pressed',on);s.setAttribute('aria-label',(on?'Remove from':'Add to')+' favorites: '+a.textContent)});
+ fav.querySelector('small').textContent=done?done+' of '+favs.length+' played':favs.length;tally()}
 function drawFavs(){var d=fav.querySelector('.games');d.textContent='';
  favs.slice().sort(function(a,b){return names[a].localeCompare(names[b])}).forEach(function(u){
-  var src=all(main,'.game').filter(function(r){return r.querySelector('a').getAttribute('href')===u})[0];
+  var src=rows.filter(function(r){return link(r)===u})[0];
   var row=src.cloneNode(true),old=row.querySelector('.star');if(old)old.remove();row.hidden=false;d.appendChild(row);wire(row)});
- if(!favs.length){var m=document.createElement('li');m.id='empty';m.textContent='Tap a star on any game to add it here.';d.appendChild(m)}
- fav.querySelector('small').textContent=favs.length}
-all(main,'.game').forEach(wire);
-var tools=document.getElementById('tools');tools.hidden=false;document.getElementById('note').remove();
-var q=document.getElementById('q'),count=document.getElementById('count'),rows=all(main,'.game'),folders=all(main,'.folder'),before=null;
-function filter(){var v=q.value.trim().toLowerCase(),n=0;hide();
+ if(!favs.length){var m=document.createElement('li');m.id='empty';m.textContent='Tap a star on any game to add it here.';d.appendChild(m)}}
+
+// Search: every word typed must match; folders show how many of their games do
+var q=document.getElementById('q'),count=document.getElementById('count'),none=document.getElementById('none'),shown=rows.length,before=null;
+function tally(){count.textContent=q.value.trim()?shown+' of '+rows.length+' games':
+ date+' \u00b7 '+rows.length+' games'+(played.length?' \u00b7 '+played.length+' played today':'')}
+function filter(){var words=plain(q.value).split(/\s+/).filter(Boolean),v=words.length>0;hide();shown=0;
  if(v&&!before)before=folders.map(function(f){return f.open});
- rows.forEach(function(r){var u=r.querySelector('a').getAttribute('href'),ok=!v||(names[u]+' '+D[u]).toLowerCase().indexOf(v)>-1;r.hidden=!ok;if(ok)n++});
- folders.forEach(function(f,i){var any=all(f,'.game').some(function(r){return !r.hidden});f.hidden=!any;
-  if(v)f.open=any;else if(before)f.open=before[i]});
- if(!v)before=null;fav.hidden=!!v;count.textContent=v?n+' of '+rows.length+' games match':rows.length+' games'}
-q.addEventListener('input',filter);
-document.getElementById('shut').addEventListener('click',function(){q.value='';filter();folders.concat(fav).forEach(function(f){f.open=false})});
+ rows.forEach(function(r,i){var ok=words.every(function(w){return text[i].indexOf(w)>-1});r.hidden=!ok;if(ok)shown++});
+ folders.forEach(function(f,i){var n=all(f,'.game:not([hidden])').length;f.hidden=!n;f.querySelector('small').textContent=n;
+  if(v)f.open=n>0;else if(before)f.open=before[i]});
+ if(!v)before=null;fav.hidden=v;none.hidden=shown>0;tally();roll()}
+// The search bar sticks to the top, so after the list changes make sure its start has not scrolled out of sight above
+function settle(el){var y=el.getBoundingClientRect().top-tools.offsetHeight-12;if(y<0)window.scrollBy(0,y)}
+q.addEventListener('input',function(){filter();settle(fav.hidden?main:fav)});
+
+// One button for the whole list: expand everything, or collapse it again
+var shut=document.getElementById('shut');
+function label(){shut.textContent=folders.some(function(f){return f.open})?'Collapse all':'Expand all'}
+shut.addEventListener('click',function(){var open=!folders.some(function(f){return f.open});q.value='';filter();
+ folders.forEach(function(f){f.open=open});label();if(!open)settle(main)});
+document.addEventListener('toggle',function(e){if(e.target===fav)write(OPEN,fav.open);else label()},true);
+
+// Random: a fresh pick on every click, drawn from the search results when there is a search
+var lucky=document.getElementById('lucky');
+function roll(){var pool=rows.filter(function(r){return !r.hidden});if(!pool.length)pool=rows;lucky.href=link(pool[Math.floor(Math.random()*pool.length)])}
+lucky.addEventListener('click',roll);lucky.addEventListener('auxclick',roll);
+
 window.addEventListener('scroll',hide,{passive:true});window.addEventListener('resize',hide);
-document.addEventListener('click',function(e){if(!e.target.closest('.help'))hide()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
-drawFavs();paint();filter();
+document.addEventListener('click',function(e){if(!e.target.closest('.help'))hide();mark(e)});
+document.addEventListener('auxclick',function(e){if(e.button===1)mark(e)});
+// "/" jumps to search, Escape clears it, Enter puts a phone's keyboard away
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){hide();if(e.target===q&&q.value){q.value='';filter()}}
+ else if(e.key==='/'&&e.target!==q&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();q.focus();q.select()}
+ else if(e.key==='Enter'&&e.target===q&&!hover)q.blur()});
+// Coming back to the tab re-reads the day, so yesterday's check marks clear themselves
+document.addEventListener('visibilitychange',function(){if(!document.hidden){today();paint()}});
+
+today();rows.forEach(wire);tools.hidden=false;document.getElementById('note').remove();
+drawFavs();paint();filter();label();
 })();
 </script>
-<!-- Most game entries and descriptions adapted from github.com/aukspot/dles (GPL-3.0) -->
+<!-- The Daily Games Almanac is licensed under the GNU General Public License v3.0 (see the LICENSE file).
+     Most game entries and descriptions are adapted from github.com/aukspot/dles (GPL-3.0). -->
 </body>
 </html>
