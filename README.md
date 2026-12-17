@@ -8,16 +8,23 @@ A single page listing more than 800 daily web games (Wordle and everything that 
 
 - **Search** by name, description or category. Every word you type has to match, in any order, and accents are ignored, so `pokemon guess` works.
 - **Favorites** sit at the top. Tap the star on any game to add or remove it.
-- **Played today.** Opening a game swaps its card suit for a ✓ until midnight, and Favorites shows how many you have left.
+- **Your order.** Drag a favorite to move it (on a touch screen, press and hold first), or press **Arrange** for move buttons that work with a tap or the keyboard. The order is saved, and Next up follows it.
+- **Played today.** Opening a game swaps its card suit for a ✓ until midnight. Favorites shows how many you have left and a **Next up** link to the first one you have not played.
+- **Today's Hand.** The playing-card icon in the corner deals five games for the day, from different categories where it can. Everyone gets the same five on the same date; **Redeal** draws a fresh five just for you.
+- **Text size.** The **A** in the other corner switches between three sizes. Everything grows with it, including the cards and buttons.
+- **Your Ledger**, at the bottom of the list, keeps your current and best streak, the last five weeks at a glance and the games you open most. It can copy a summary of today's play.
+- **Copy my favorites link** (in the ledger) makes a link that carries your favorites, in your order, to another browser or device. Opening it asks before replacing the favorites already there.
 - **Random** opens a game you did not choose. During a search it picks from the results.
 - **Expand all / Collapse all** opens or closes every category at once.
 - **?** shows a one-line description of the game (hover or tap).
 
 Games open in a new tab, so the almanac stays where you left it.
 
-Keyboard: `/` jumps to search, `Esc` clears it.
+On a wide window the categories sit in two, three or four columns, and each one opens inside its own column. On a narrow one the two corner icons float at the bottom of the screen.
 
-Favorites and check marks are saved in your browser (`localStorage`). Nothing is sent anywhere, and they do not follow you to another browser or device.
+Keyboard: `/` jumps to search, `Esc` clears it, and on a computer `Enter` opens the first match.
+
+Favorites and their order, check marks, the ledger and your text size are saved in your browser (`localStorage`). Nothing is sent anywhere, and nothing follows you to another browser or device unless you use the favorites link.
 
 ## How it is built
 
