@@ -11,7 +11,7 @@
 - **Your order.** Drag favorites around to reorder them (press and hold first on a phone), or hit **Arrange** for move buttons. Next up goes in whatever order you set.
 - **Played today.** Open a game and its card suit turns into a ✓ until midnight. Favorites shows how many you've got left, plus a **Next up** link to the first one you haven't played.
 - **Today's Hand.** Hit the playing-card icon in the corner and it deals you five games for the day, mixed across categories when it can. Everybody gets the same five. Don't like yours? **Redeal** gets you a new five.
-- **Text size.** The **A** in the other corner flips between three sizes, and everything scales up with it.
+- **Text size.** The **F** in the other corner flips between three sizes, and everything scales up with it.
 - **Your Ledger** sits at the bottom. It keeps your current streak, your best streak, the last five weeks, and the games you open most. It can also copy a summary of today's play to share.
 - **Copy my favorites link** (in the Ledger) makes a link that takes your favorites, in order, to another browser or device. It'll ask before it replaces anything already there.
 - **Random** picks a game for you. If you're searching, it picks from the results.
