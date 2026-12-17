@@ -114,10 +114,15 @@ footer a{color:inherit}
 /* Touch screens: larger star and ? buttons with room between them, and wider cards to hold them */
 @media (pointer:coarse){.games{grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}.game{min-height:3.4rem}.help{width:2.6rem;height:2.6rem;margin:0 .5rem 0 .25rem;font-size:1.25rem}.star{min-width:3.2rem;height:3.2rem;font-size:1.75rem}#q,#shut,#lucky{min-height:3rem}.mini{min-height:3rem;padding:5px 16px}}
 @media (max-width:480px){body{padding:12px 10px 60px}#q{flex-basis:100px}#shut,#lucky{padding:8px}#shut{min-width:6.3em}.s1 #q,.s2 #q{flex-basis:100%}.s1 #shut,.s2 #shut,.s1 #lucky,.s2 #lucky{flex:1}.folder .folder{margin-left:12px}.folder h2{font-size:1.25rem}.folder .folder h2{font-size:1.05rem}}
-/* Wide windows: the category list flows into 2, 3, then 4 columns. An open category spans them all so its games keep the full width */
+/* Wide windows: the category list flows into 2, 3, then 4 columns. Two layouts are on test (switch in the footer):
+   V1 drops back to one column while any category is open; V2 keeps the columns and opens each category inside its own */
 #all{column-gap:28px}
 #all>.folder{break-inside:avoid}
-#all>.folder[open]{column-span:all}
+#all.one,#all.v2{column-count:auto!important}
+#all.v2{display:flex;align-items:flex-start;gap:28px}
+.col{flex:1;min-width:0}
+.mini[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+#lab{margin-top:12px;font-style:normal}
 @media (min-width:1000px){#all{column-count:2}}
 @media (min-width:1500px){#all{column-count:3}}
 @media (min-width:2000px){#all{column-count:4}}
@@ -1153,10 +1158,11 @@ footer a{color:inherit}
 <footer>
 <p>A &#x2713;&#xFE0E; marks the games you have opened today. Favorites and check marks are kept in this browser only.</p>
 <p>Most entries and descriptions are adapted from <a href="https://github.com/aukspot/dles">aukspot/dles</a> (GPL-3.0). This page is under the <a href="https://github.com/MayorJames/DailyGamesAlmanac/blob/main/LICENSE">same license</a>, with its <a href="https://github.com/MayorJames/DailyGamesAlmanac">source on GitHub</a>.</p>
+<p id="lab" hidden>Layout on test: <button class="mini" type="button">V1: one column when open</button> <button class="mini" type="button">V2: open inside its column</button></p>
 </footer>
 <script>
 (function(){
-var SIZE='almanac-size',FAV='almanac-favorites',DAY='almanac-played',OPEN='almanac-favorites-open',LOG='almanac-log';
+var LAY='almanac-layout',SIZE='almanac-size',FAV='almanac-favorites',DAY='almanac-played',OPEN='almanac-favorites-open',LOG='almanac-log';
 function all(el,s){return [].slice.call(el.querySelectorAll(s))}
 function link(r){return r.querySelector('a').getAttribute('href')}
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){}}
@@ -1269,7 +1275,21 @@ var shut=document.getElementById('shut');
 function label(){shut.textContent=folders.some(function(f){return f.open})?'Collapse all':'Expand all'}
 shut.addEventListener('click',function(){var open=!folders.some(function(f){return f.open});q.value='';filter();
  folders.forEach(function(f){f.open=open});label();if(!open)settle(main)});
-document.addEventListener('toggle',function(e){if(e.target===fav)write(OPEN,fav.open);else label()},true);
+document.addEventListener('toggle',function(e){if(e.target===fav)write(OPEN,fav.open);else{label();one()}},true);
+
+// Column layouts on test. V1: one column while a category is open, and the tapped heading moves up under the search bar.
+// V2: the categories are dealt into fixed columns, so each opens inside its own.
+var tops=folders.filter(function(f){return f.parentNode===main}),lay=read(LAY)===2?2:1,had=0,labBtns=all(document,'#lab button');
+function one(){main.classList.toggle('one',lay===1&&tops.some(function(f){return f.open&&!f.hidden}))}
+function arrange(){var w=window.innerWidth,n=lay===2?(w>=2000?4:w>=1500?3:w>=1000?2:1):1,per=Math.ceil(tops.length/n),i,c;
+ labBtns.forEach(function(b,k){b.setAttribute('aria-pressed',k+1===lay)});
+ if(n!==had){had=n;tops.forEach(function(f){main.appendChild(f)});all(main,'.col').forEach(function(c){c.remove()});main.classList.toggle('v2',n>1);
+  if(n>1)for(i=0;i<n;i++){c=el('div','col');tops.slice(i*per,(i+1)*per).forEach(function(f){c.appendChild(f)});main.appendChild(c)}}
+ one()}
+labBtns.forEach(function(b,k){b.addEventListener('click',function(){lay=k+1;write(LAY,lay);arrange()})});
+window.addEventListener('resize',arrange);
+main.addEventListener('click',function(e){var s=e.target.closest('summary'),f=s&&s.parentNode;if(lay!==1||tops.indexOf(f)<0)return;
+ setTimeout(function(){one();if(f.open)f.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},0)});
 
 // Random: a fresh pick on every click, drawn from the search results when there is a search
 var lucky=document.getElementById('lucky');
@@ -1317,7 +1337,8 @@ function adopt(){var m=/^#favs=([\w.]*)$/.exec(location.hash);if(!m)return;var i
 
 window.addEventListener('hashchange',function(){adopt();drawFavs();paint()});
 today();adopt();rows.forEach(wire);tools.hidden=handbtn.hidden=fontbtn.hidden=ledger.hidden=false;document.getElementById('note').remove();
-drawFavs();paint();filter();label();
+document.getElementById('lab').hidden=false;
+drawFavs();paint();filter();label();arrange();
 })();
 </script>
 <!-- The Daily Games Almanac is licensed under the GNU General Public License v3.0 (see the LICENSE file).
