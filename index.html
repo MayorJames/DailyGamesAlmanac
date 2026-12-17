@@ -72,7 +72,7 @@ body{position:relative}
 #handbtn:focus-visible,#fontbtn:focus-visible{transform:scale(1.18)}
 #handbtn span,#fontbtn span{position:absolute;right:0;top:100%;margin-top:8px;padding:6px 10px;white-space:nowrap;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);font:.85rem/1.35 'Old Standard TT','Times New Roman',serif;opacity:0;pointer-events:none;transition:opacity .15s}
 /* Font settings: an A in the title's lettering, top left, opening three text sizes that scale the whole page */
-#fontbtn{position:absolute;top:36px;left:22px;z-index:6;width:44px;height:56px;padding:0;background:none;border:0;color:var(--gold);font:400 44px/56px 'UnifrakturMaguntia','Old English Text MT',serif;cursor:pointer;transition:transform .15s}
+#fontbtn{position:absolute;top:36px;left:22px;z-index:6;width:44px;height:56px;padding:0;background:none;border:0;color:var(--gold);font:400 36px/44px 'UnifrakturMaguntia','Old English Text MT',serif;cursor:pointer;transition:transform .15s}
 #fontbtn span{right:auto;left:0}
 #sizes{position:absolute;top:100px;left:22px;z-index:7;display:flex;gap:6px;padding:8px;background:#2c2a26;border:1px solid var(--faded);box-shadow:0 4px 14px #0008}
 #sizes button{width:52px;height:52px;padding:0;background:none;color:var(--ink);border:1px solid var(--faded);font:inherit;cursor:pointer}
@@ -145,7 +145,7 @@ footer a{color:inherit}
 <header><h1>The Daily Games Almanac</h1>
 <div id="note">Preview mode: open in a web browser for search and favorite stars.</div>
 <div id="count" role="status"></div>
-<button id="fontbtn" type="button" aria-label="Font settings" aria-expanded="false" hidden>A<span>Font Settings</span></button>
+<button id="fontbtn" type="button" aria-label="Font settings" aria-expanded="false" hidden>F<span>Font Settings</span></button>
 <div id="sizes" role="group" aria-label="Text size" hidden><button type="button" style="font-size:16px" aria-label="Regular text">A</button><button type="button" style="font-size:22px" aria-label="Large text">A</button><button type="button" style="font-size:29px" aria-label="Largest text">A</button></div>
 <button id="handbtn" type="button" aria-label="Play today&#x27;s hand" hidden><svg viewBox="0 0 44 56" aria-hidden="true"><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" transform="rotate(-12 22 28)"/><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" stroke-width="1.5"/><path fill="#b59d68" transform="translate(9.5 14) scale(.25)" d="M50 10C50 10 14 40 14 62c0 13 9 21 20 21 6 0 11-2 14-7-1 8-4 13-9 16h22c-5-3-8-8-9-16 3 5 8 7 14 7 11 0 20-8 20-21C86 40 50 10 50 10z"/></svg><span>Play today&#x27;s hand</span></button></header>
 <div id="tools" role="search" hidden><input id="q" type="search" placeholder="Search games" aria-label="Search games, descriptions and categories" autocomplete="off" spellcheck="false" enterkeyhint="search"><a id="lucky" title="Open a random game">Random</a><button id="shut" type="button">Expand all</button></div>
