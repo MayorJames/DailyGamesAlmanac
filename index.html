@@ -66,11 +66,19 @@ summary::-webkit-details-marker{display:none}
 #tip{position:fixed;display:none;max-width:min(260px,calc(100vw - 16px));padding:8px 10px;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);box-shadow:0 4px 14px #0008;font-size:.9rem;pointer-events:none;z-index:9}
 /* Test features: almanac line, Today's Hand, next-up, ledger */
 #lore{color:var(--faded);font-style:italic;font-size:.85rem;text-align:center;padding-top:2px}
-.handbar{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 4px;border-bottom:1px solid var(--line)}
-.handbar h2{flex:1;margin:0;font:400 1.4rem/1.25 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:var(--gold)}
+body{position:relative}
+#handbtn{position:absolute;top:36px;right:22px;z-index:6;width:44px;height:56px;padding:0;background:none;border:0;font:inherit;cursor:pointer;transition:transform .15s}
+#handbtn svg{display:block;width:100%;height:100%;overflow:visible}
+#handbtn:focus-visible{transform:scale(1.18)}
+#handbtn span{position:absolute;right:0;top:100%;margin-top:8px;padding:6px 10px;white-space:nowrap;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);font:inherit;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .15s}
+#handbtn:focus-visible span{opacity:1}
+@media (hover:hover){#handbtn:hover{transform:scale(1.18)}#handbtn:hover span{opacity:1}}
+#hand{width:100%;max-width:1100px;max-height:100%;margin:auto;padding:24px 18px;background:none;border:0;color:var(--ink);text-align:center}
+#hand::backdrop{background:#13121099;backdrop-filter:blur(1px)}
+#hand h2{margin:0 0 14px;font:400 1.6rem/1.25 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:var(--gold)}
 .mini{padding:5px 10px;background:none;color:var(--faded);border:1px solid var(--line);font:inherit;font-size:.9rem;cursor:pointer}
 .mini:hover{color:var(--ink);border-color:var(--faded)}
-#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:0;padding:12px 0 16px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none;margin:0;padding:0 0 16px;text-align:left}
 .card{min-width:0;animation:deal .45s both}
 .card a{display:flex;flex-direction:column;gap:6px;height:100%;min-height:150px;padding:10px 12px;background:#26241f;border:1px solid var(--gold);border-radius:6px;color:var(--ink);text-decoration:none;transition:transform .15s}
 .card a:hover{transform:translateY(-3px)}
@@ -90,8 +98,9 @@ summary::-webkit-details-marker{display:none}
 .strip{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:12px}
 .strip i{width:14px;height:14px;border:1px solid var(--line)}
 .strip .l1{background:#b59d6840}.strip .l2{background:#b59d6890}.strip .l3{background:var(--gold)}
-@media (max-width:760px){#cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:150px;overflow-x:auto;scroll-snap-type:x proximity}.card{scroll-snap-align:start}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}.card a{transition:none}}
+/* On small screens the title fills the top, so the card icon floats in the bottom corner instead */
+@media (max-width:760px){#handbtn{position:fixed;top:auto;bottom:16px;right:16px;filter:drop-shadow(0 3px 6px #000)}.card a{min-height:0}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.card a,#handbtn{transition:none}}
 footer{margin-top:28px;padding-top:12px;border-top:3px double var(--line);color:var(--faded);font-style:italic;font-size:.85rem;text-align:center}
 footer p{margin:0 0 4px}
 footer a{color:inherit}
@@ -106,10 +115,11 @@ footer a{color:inherit}
 <header><h1>The Daily Games Almanac</h1>
 <div id="note">Preview mode: open in a web browser for search and favorite stars.</div>
 <div id="count" role="status"></div>
-<div id="lore"></div></header>
+<div id="lore"></div>
+<button id="handbtn" type="button" aria-label="Play today&#x27;s hand" hidden><svg viewBox="0 0 44 56" aria-hidden="true"><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" transform="rotate(-12 22 28)"/><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" stroke-width="1.5"/><path fill="#b59d68" transform="translate(9.5 14) scale(.25)" d="M50 10C50 10 14 40 14 62c0 13 9 21 20 21 6 0 11-2 14-7-1 8-4 13-9 16h22c-5-3-8-8-9-16 3 5 8 7 14 7 11 0 20-8 20-21C86 40 50 10 50 10z"/></svg><span>Play today&#x27;s hand</span></button></header>
 <div id="tools" role="search" hidden><input id="q" type="search" placeholder="Search games" aria-label="Search games, descriptions and categories" autocomplete="off" spellcheck="false" enterkeyhint="search"><a id="lucky" title="Open a random game">Random</a><button id="shut" type="button">Expand all</button></div>
 <main>
-<section id="hand" hidden><div class="handbar"><h2>Today&#x27;s Hand</h2><button class="mini" id="deal" type="button">Redeal</button></div><ol id="cards"></ol></section>
+<dialog id="hand" aria-label="Today&#x27;s hand"><h2>Today&#x27;s Hand</h2><ol id="cards"></ol><button class="mini" id="deal" type="button">Redeal</button></dialog>
 <details class="folder" id="fav" open><summary><h2>Favorites</h2><small>7</small></summary>
 <a id="next" hidden></a>
 <ul class="games"><li class="game"><a href="https://cluesbysam.com">Clues by Sam</a><details class="info"><summary class="help" aria-label="About Clues by Sam">?</summary><span>Deduce who is criminal or innocent in a grid of 20 people.</span></details></li>
@@ -1240,10 +1250,10 @@ function filter(){var words=plain(q.value).split(/\s+/).filter(Boolean),v=words.
  rows.forEach(function(r,i){var ok=words.every(function(w){return text[i].indexOf(w)>-1});r.hidden=!ok;if(ok)shown++});
  folders.forEach(function(f,i){var n=all(f,'.game:not([hidden])').length;f.hidden=!n;f.querySelector('small').textContent=n;
   if(v)f.open=n>0;else if(before)f.open=before[i]});
- if(!v)before=null;fav.hidden=hand.hidden=ledger.hidden=v;none.hidden=shown>0;tally();roll()}
+ if(!v)before=null;fav.hidden=ledger.hidden=v;none.hidden=shown>0;tally();roll()}
 // The search bar sticks to the top, so after the list changes make sure its start has not scrolled out of sight above
 function settle(el){var y=el.getBoundingClientRect().top-tools.offsetHeight-12;if(y<0)window.scrollBy(0,y)}
-q.addEventListener('input',function(){filter();settle(fav.hidden?main:hand)});
+q.addEventListener('input',function(){filter();settle(fav.hidden?main:fav)});
 
 // One button for the whole list: expand everything, or collapse it again
 var shut=document.getElementById('shut');
@@ -1270,7 +1280,10 @@ document.addEventListener('keydown',function(e){
 // Coming back to the tab re-reads the day, so yesterday's check marks clear themselves
 document.addEventListener('visibilitychange',function(){if(!document.hidden){today();paint()}});
 
-var hand=document.getElementById('hand'),ledger=document.getElementById('ledger');
+// Today's Hand opens over the page from the card icon; a click anywhere but on a card (or Redeal) closes it
+var hand=document.getElementById('hand'),handbtn=document.getElementById('handbtn'),ledger=document.getElementById('ledger');
+handbtn.addEventListener('click',function(){if(hand.showModal)hand.showModal();else hand.setAttribute('open','')});
+hand.addEventListener('click',function(e){if(!e.target.closest('.card,#deal')){if(hand.close)hand.close();else hand.removeAttribute('open')}});
 document.getElementById('deal').addEventListener('click',function(){deal(Math.random);paint()});
 // Copy buttons: a summary of today to share, and a link that carries this favorites list to another device
 function copy(b,txt){function ok(){var was=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=was},1500)}
@@ -1286,7 +1299,7 @@ function adopt(){var m=/^#favs=([\w.]*)$/.exec(location.hash);if(!m)return;var i
  if(got.length&&got.slice().sort().join()!==favs.slice().sort().join()&&window.confirm('Replace your '+favs.length+' favorites with the '+got.length+' in this link?')){favs=got;write(FAV,favs)}}
 
 window.addEventListener('hashchange',function(){adopt();drawFavs();paint()});
-today();adopt();rows.forEach(wire);tools.hidden=hand.hidden=ledger.hidden=false;document.getElementById('note').remove();
+today();adopt();rows.forEach(wire);tools.hidden=handbtn.hidden=ledger.hidden=false;document.getElementById('note').remove();
 drawFavs();paint();filter();label();
 })();
 </script>
