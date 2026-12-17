@@ -20,7 +20,7 @@
 :root{--bg:#1b1a18;--box:#21201d;--ink:#c9c3b4;--faded:#928c7f;--line:#3d3a34;--gold:#b59d68;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0 auto;max-width:1100px;padding:24px 18px 80px;background:var(--bg);color:var(--ink);font:1rem/1.35 'Old Standard TT','Times New Roman',serif}
+body{margin:0 auto;max-width:2200px;padding:24px 18px 80px;background:var(--bg);color:var(--ink);font:1rem/1.35 'Old Standard TT','Times New Roman',serif}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1{font-family:'UnifrakturMaguntia','Old English Text MT','Old Standard TT',serif;font-weight:400;text-align:center;font-size:38px;font-size:clamp(32px,7vw,58px);line-height:1.15;margin:0;padding:8px 0;border-top:3px double var(--line);border-bottom:1px solid var(--line)}
 #count,#note,#none{color:var(--faded);font-style:italic;font-size:.85rem;text-align:center}
@@ -114,6 +114,13 @@ footer a{color:inherit}
 /* Touch screens: larger star and ? buttons with room between them, and wider cards to hold them */
 @media (pointer:coarse){.games{grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}.game{min-height:3.4rem}.help{width:2.6rem;height:2.6rem;margin:0 .5rem 0 .25rem;font-size:1.25rem}.star{min-width:3.2rem;height:3.2rem;font-size:1.75rem}#q,#shut,#lucky{min-height:3rem}.mini{min-height:3rem;padding:5px 16px}}
 @media (max-width:480px){body{padding:12px 10px 60px}#q{flex-basis:100px}#shut,#lucky{padding:8px}#shut{min-width:6.3em}.s1 #q,.s2 #q{flex-basis:100%}.s1 #shut,.s2 #shut,.s1 #lucky,.s2 #lucky{flex:1}.folder .folder{margin-left:12px}.folder h2{font-size:1.25rem}.folder .folder h2{font-size:1.05rem}}
+/* Wide windows: the category list flows into 2, 3, then 4 columns. An open category spans them all so its games keep the full width */
+#all{column-gap:28px}
+#all>.folder{break-inside:avoid}
+#all>.folder[open]{column-span:all}
+@media (min-width:1000px){#all{column-count:2}}
+@media (min-width:1500px){#all{column-count:3}}
+@media (min-width:2000px){#all{column-count:4}}
 /* On short screens (a phone held sideways) the search bar scrolls away instead of sticking */
 @media (max-height:520px){#tools{position:static}}
 [hidden]{display:none!important}
