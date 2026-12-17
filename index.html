@@ -65,8 +65,7 @@ summary::-webkit-details-marker{display:none}
 .star[aria-pressed=true]{color:var(--gold)}
 #empty{grid-column:1/-1;color:var(--faded);font-style:italic}
 #tip{position:fixed;display:none;max-width:min(260px,calc(100vw - 16px));padding:8px 10px;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);box-shadow:0 4px 14px #0008;font-size:.9rem;pointer-events:none;z-index:9}
-/* Test features: almanac line, Today's Hand, next-up, ledger */
-#lore{color:var(--faded);font-style:italic;font-size:.85rem;text-align:center;padding-top:2px}
+/* Test features: Today's Hand, next-up, ledger */
 body{position:relative}
 #handbtn{position:absolute;top:36px;right:22px;z-index:6;width:44px;height:56px;padding:0;background:none;border:0;font:inherit;cursor:pointer;transition:transform .15s}
 #handbtn svg{display:block;width:100%;height:100%;overflow:visible}
@@ -124,7 +123,6 @@ footer a{color:inherit}
 <header><h1>The Daily Games Almanac</h1>
 <div id="note">Preview mode: open in a web browser for search and favorite stars.</div>
 <div id="count" role="status"></div>
-<div id="lore"></div>
 <button id="fontbtn" type="button" aria-label="Font settings" aria-expanded="false" hidden>A<span>Font Settings</span></button>
 <div id="sizes" role="group" aria-label="Text size" hidden><button type="button" style="font-size:16px" aria-label="Regular text">A</button><button type="button" style="font-size:22px" aria-label="Large text">A</button><button type="button" style="font-size:29px" aria-label="Largest text">A</button></div>
 <button id="handbtn" type="button" aria-label="Play today&#x27;s hand" hidden><svg viewBox="0 0 44 56" aria-hidden="true"><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" transform="rotate(-12 22 28)"/><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" stroke-width="1.5"/><path fill="#b59d68" transform="translate(9.5 14) scale(.25)" d="M50 10C50 10 14 40 14 62c0 13 9 21 20 21 6 0 11-2 14-7-1 8-4 13-9 16h22c-5-3-8-8-9-16 3 5 8 7 14 7 11 0 20-8 20-21C86 40 50 10 50 10z"/></svg><span>Play today&#x27;s hand</span></button></header>
@@ -1177,30 +1175,23 @@ function today(){var d=new Date(),p=read(DAY)||{};day=key(d);
  date=d.toLocaleDateString(/^en/.test(navigator.language)?navigator.language:'en-US',{weekday:'long',month:'long',day:'numeric'});
  played=p.day===day&&Array.isArray(p.urls)?p.urls:[];
  hist=read(LOG)||{};hist.days=hist.days||{};hist.games=hist.games||{};
- if(dealt!==day){dealt=day;almanac(d)}}
+ if(dealt!==day){dealt=day;almanac()}}
 function play(u){today();if(played.indexOf(u)<0){played.push(u);write(DAY,{day:day,urls:played});
   hist.days[day]=(hist.days[day]||0)+1;hist.games[u]=(hist.games[u]||0)+1;write(LOG,hist)}paint()}
 function mark(e){var a=e.target.closest('a'),u=a&&a.getAttribute('href');if(D.hasOwnProperty(u))play(u)}
 
-// The almanac line and Today's Hand come from the date, so everyone gets the same ones each day
+// Today's Hand comes from the date, so everyone gets the same one each day
 function fnv(s){for(var h=2166136261,i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
 function rng(n){return function(){n=n+0x6D2B79F5|0;var t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
 var cats=rows.map(function(r){var f=r.parentNode;while(f.parentNode!==main)f=f.parentNode;return f.querySelector('h2').textContent});
-var SKY=['Clear skies','Scattered anagrams','Heavy crosswinds','Patchy trivia','A front of flags moving in','Light sudoku drizzle','Unseasonable chess','Dense semantic fog','A high-pressure timer','Rolling thunder from the music section'];
-var TURN=['clearing by the fourth guess','with a strong chance of yellow tiles','streaks likely toward evening','followed by a brief run of luck','best met with a sturdy opening word','with gusts of second-guessing','favorable for geography','poor conditions for speedruns','and a hint of hints','so pack a spare guess'];
-var MOON=['new','waxing crescent','first quarter','waxing gibbous','full','waning gibbous','last quarter','waning crescent'];
 function deal(rand){var pick=[],seen={},tries=0,box=document.getElementById('cards');
  while(pick.length<5&&tries++<300){var i=Math.floor(rand()*rows.length);if(pick.indexOf(i)<0&&(!seen[cats[i]]||tries>150)){seen[cats[i]]=1;pick.push(i)}}
  box.textContent='';pick.forEach(function(i,k){var u=link(rows[i]),s=Math.floor(rand()*4),li=el('li','card'+(s%2?' red':'')),a=el('a');
   a.href=u;li.style.animationDelay=k*70+'ms';
   a.appendChild(el('span','pip',['A','K','Q','J','10'][k]+'\u2660\u2665\u2663\u2666'.charAt(s)+'\uFE0E'));a.appendChild(el('b','',names[u]));
   a.appendChild(el('span','what',D[u]));a.appendChild(el('small','',cats[i]));li.appendChild(a);box.appendChild(li)})}
-function almanac(d){var r=rng(fnv(day)),y=d.getFullYear(),n=Math.round((Date.UTC(y,d.getMonth(),d.getDate())-Date.UTC(y,0,0))/864e5);
- var phase=((d-Date.UTC(2000,0,6,18,14))/864e5/29.530588853)%1;
- document.getElementById('lore').textContent='Day '+n+' \u00b7 Moon: '+MOON[Math.floor(phase*8+.5)%8]+' \u00b7 Forecast: '+
-  SKY[Math.floor(r()*SKY.length)]+', '+TURN[Math.floor(r()*TURN.length)]+'.';
- deal(r)}
+function almanac(){deal(rng(fnv(day)))}
 
 // Description tooltip: follows the mouse on hover, pins on tap or click
 var tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
