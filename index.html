@@ -20,20 +20,20 @@
 :root{--bg:#1b1a18;--box:#21201d;--ink:#c9c3b4;--faded:#928c7f;--line:#3d3a34;--gold:#b59d68;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}
-body{margin:0 auto;max-width:1100px;padding:24px 18px 80px;background:var(--bg);color:var(--ink);font:16px/1.35 'Old Standard TT','Times New Roman',serif}
+body{margin:0 auto;max-width:1100px;padding:24px 18px 80px;background:var(--bg);color:var(--ink);font:1rem/1.35 'Old Standard TT','Times New Roman',serif}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-h1{font-family:'UnifrakturMaguntia','Old English Text MT','Old Standard TT',serif;font-weight:400;text-align:center;font-size:2.4rem;font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;margin:0;padding:8px 0;border-top:3px double var(--line);border-bottom:1px solid var(--line)}
+h1{font-family:'UnifrakturMaguntia','Old English Text MT','Old Standard TT',serif;font-weight:400;text-align:center;font-size:38px;font-size:clamp(32px,7vw,58px);line-height:1.15;margin:0;padding:8px 0;border-top:3px double var(--line);border-bottom:1px solid var(--line)}
 #count,#note,#none{color:var(--faded);font-style:italic;font-size:.85rem;text-align:center}
 #count{padding-top:8px}
 #count:empty{display:none}
 #note{margin:10px 0}
 #none{margin:24px 0}
 #tools{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 0 12px;margin-bottom:12px;background:var(--bg);border-bottom:3px double var(--line)}
-#q{flex:1 1 140px;max-width:420px;min-width:0;padding:8px 12px;background:var(--box);color:var(--ink);border:1px solid var(--line);border-radius:0;font:inherit;-webkit-appearance:none;appearance:none}
+#q{flex:1 1 140px;max-width:420px;min-width:0;min-height:2.75rem;padding:8px 12px;background:var(--box);color:var(--ink);border:1px solid var(--faded);border-radius:0;font:inherit;-webkit-appearance:none;appearance:none}
 #q::placeholder{color:var(--faded);opacity:1}
-#shut,#lucky{display:flex;align-items:center;justify-content:center;padding:8px 12px;background:none;color:var(--faded);border:1px solid var(--line);font:inherit;text-decoration:none;cursor:pointer}
+#shut,#lucky{display:flex;align-items:center;justify-content:center;min-height:2.75rem;padding:8px 14px;background:none;color:var(--ink);border:1px solid var(--faded);font:inherit;text-decoration:none;cursor:pointer}
 #shut{min-width:6.8em}
-#shut:hover,#lucky:hover{color:var(--ink);border-color:var(--faded)}
+#shut:hover,#lucky:hover,.mini:hover{background:var(--ink);color:var(--bg)}
 summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 summary::-webkit-details-marker{display:none}
 .folder>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 4px;border-bottom:1px solid var(--line)}
@@ -43,8 +43,8 @@ summary::-webkit-details-marker{display:none}
 .folder small{font-style:italic;font-size:.85rem;color:var(--faded)}
 .folder .folder{margin-left:22px} .folder .folder h2{font-size:1.1rem}
 #fav h2{color:var(--gold)}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px;list-style:none;margin:0;padding:10px 0 16px}
-.game{display:flex;flex-wrap:wrap;align-items:center;min-width:0;min-height:44px;background:var(--box);border:1px solid var(--line)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));grid-template-columns:repeat(auto-fill,minmax(min(14.5rem,100%),1fr));gap:8px;list-style:none;margin:0;padding:10px 0 16px}
+.game{display:flex;flex-wrap:wrap;align-items:center;min-width:0;min-height:2.75rem;background:var(--box);border:1px solid var(--line)}
 .game:hover{border-color:var(--faded)}
 .game>a,.game>a:visited{flex:1;min-width:0;color:var(--ink);text-decoration:none;padding:10px;overflow-wrap:anywhere}
 /* The card suits are decoration: the second "content" gives them empty alt text so screen readers skip them */
@@ -57,10 +57,11 @@ summary::-webkit-details-marker{display:none}
 .game.done>a::before{content:"\2713\FE0E";content:"\2713\FE0E"/"Played today: ";color:var(--gold);font-size:.95rem}
 .info{flex:none}
 .info[open]{flex-basis:100%}
-.help{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:8px;border-radius:50%;border:1px solid var(--faded);background:none;color:var(--faded);font:12px/1 serif;cursor:help}
+.help{margin-left:auto;flex:none;display:flex;align-items:center;justify-content:center;width:1.9rem;height:1.9rem;margin-right:.5rem;border-radius:50%;border:1px solid var(--faded);background:none;color:var(--ink);font:700 1rem/1 Georgia,serif;cursor:help}
 .help:hover{background:var(--ink);color:var(--bg)}
 .info>span{display:block;padding:0 10px 10px;color:var(--faded);font-size:.9rem}
-.star{flex:none;min-width:32px;height:40px;background:none;border:0;padding:0;color:var(--faded);font-size:1.1rem;cursor:pointer}
+.star{flex:none;min-width:2.6rem;height:2.75rem;background:none;border:0;padding:0;color:var(--ink);font-size:1.45rem;line-height:1;cursor:pointer}
+.star:hover{color:var(--gold)}
 .star[aria-pressed=true]{color:var(--gold)}
 #empty{grid-column:1/-1;color:var(--faded);font-style:italic}
 #tip{position:fixed;display:none;max-width:min(260px,calc(100vw - 16px));padding:8px 10px;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);box-shadow:0 4px 14px #0008;font-size:.9rem;pointer-events:none;z-index:9}
@@ -69,16 +70,23 @@ summary::-webkit-details-marker{display:none}
 body{position:relative}
 #handbtn{position:absolute;top:36px;right:22px;z-index:6;width:44px;height:56px;padding:0;background:none;border:0;font:inherit;cursor:pointer;transition:transform .15s}
 #handbtn svg{display:block;width:100%;height:100%;overflow:visible}
-#handbtn:focus-visible{transform:scale(1.18)}
-#handbtn span{position:absolute;right:0;top:100%;margin-top:8px;padding:6px 10px;white-space:nowrap;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);font:inherit;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .15s}
-#handbtn:focus-visible span{opacity:1}
-@media (hover:hover){#handbtn:hover{transform:scale(1.18)}#handbtn:hover span{opacity:1}}
+#handbtn:focus-visible,#fontbtn:focus-visible{transform:scale(1.18)}
+#handbtn span,#fontbtn span{position:absolute;right:0;top:100%;margin-top:8px;padding:6px 10px;white-space:nowrap;background:#2c2a26;color:#ddd6c6;border:1px solid var(--faded);font:.85rem/1.35 'Old Standard TT','Times New Roman',serif;opacity:0;pointer-events:none;transition:opacity .15s}
+/* Font settings: an A in the title's lettering, top left, opening three text sizes that scale the whole page */
+#fontbtn{position:absolute;top:36px;left:22px;z-index:6;width:44px;height:56px;padding:0;background:none;border:0;color:var(--gold);font:400 44px/56px 'UnifrakturMaguntia','Old English Text MT',serif;cursor:pointer;transition:transform .15s}
+#fontbtn span{right:auto;left:0}
+#sizes{position:absolute;top:100px;left:22px;z-index:7;display:flex;gap:6px;padding:8px;background:#2c2a26;border:1px solid var(--faded);box-shadow:0 4px 14px #0008}
+#sizes button{width:52px;height:52px;padding:0;background:none;color:var(--ink);border:1px solid var(--faded);font:inherit;cursor:pointer}
+#sizes button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+html.s1{font-size:120%}html.s2{font-size:142%}
+#handbtn:focus-visible span,#fontbtn:focus-visible span{opacity:1}
+#handbtn:hover,#fontbtn:hover{transform:scale(1.18)}#handbtn:hover span,#fontbtn:hover span{opacity:1}
+#fontbtn[aria-expanded=true] span{opacity:0!important}
 #hand{width:100%;max-width:1100px;max-height:100%;margin:auto;padding:24px 18px;background:none;border:0;color:var(--ink);text-align:center}
 #hand::backdrop{background:#13121099;backdrop-filter:blur(1px)}
 #hand h2{margin:0 0 14px;font:400 1.6rem/1.25 Georgia,'Times New Roman',serif;letter-spacing:.02em;color:var(--gold)}
-.mini{padding:5px 10px;background:none;color:var(--faded);border:1px solid var(--line);font:inherit;font-size:.9rem;cursor:pointer}
-.mini:hover{color:var(--ink);border-color:var(--faded)}
-#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;list-style:none;margin:0;padding:0 0 16px;text-align:left}
+.mini{min-height:2.4rem;padding:5px 12px;background:none;color:var(--ink);border:1px solid var(--faded);font:inherit;font-size:.95rem;cursor:pointer}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.4rem,1fr));gap:10px;list-style:none;margin:0;padding:0 0 16px;text-align:left}
 .card{min-width:0;animation:deal .45s both}
 .card a{display:flex;flex-direction:column;gap:6px;height:100%;min-height:150px;padding:10px 12px;background:#26241f;border:1px solid var(--gold);border-radius:6px;color:var(--ink);text-decoration:none;transition:transform .15s}
 .card a:hover{transform:translateY(-3px)}
@@ -99,13 +107,14 @@ body{position:relative}
 .strip i{width:14px;height:14px;border:1px solid var(--line)}
 .strip .l1{background:#b59d6840}.strip .l2{background:#b59d6890}.strip .l3{background:var(--gold)}
 /* On small screens the title fills the top, so the card icon floats in the bottom corner instead */
-@media (max-width:760px){#handbtn{position:fixed;top:auto;bottom:16px;right:16px;filter:drop-shadow(0 3px 6px #000)}.card a{min-height:0}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}.card a,#handbtn{transition:none}}
+@media (max-width:760px){#handbtn,#fontbtn{position:fixed;top:auto;bottom:16px;filter:drop-shadow(0 3px 6px #000)}#handbtn{right:16px}#fontbtn{left:16px;background:#26241f;border:1px solid var(--gold);border-radius:4px}#sizes{position:fixed;top:auto;bottom:82px;left:16px}.card a{min-height:0}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.card a,#handbtn,#fontbtn{transition:none}}
 footer{margin-top:28px;padding-top:12px;border-top:3px double var(--line);color:var(--faded);font-style:italic;font-size:.85rem;text-align:center}
 footer p{margin:0 0 4px}
 footer a{color:inherit}
-@media (pointer:coarse){.help{width:30px;height:30px;font-size:15px}.star{min-width:44px;height:44px}#q,#shut,#lucky{min-height:44px}}
-@media (max-width:480px){body{padding:12px 10px 60px}#q{flex-basis:100px}#shut,#lucky{padding:8px}#shut{min-width:6.3em}.folder .folder{margin-left:12px}.folder h2{font-size:1.25rem}.folder .folder h2{font-size:1.05rem}}
+/* Touch screens: larger star and ? buttons with room between them, and wider cards to hold them */
+@media (pointer:coarse){.games{grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr))}.game{min-height:3.4rem}.help{width:2.6rem;height:2.6rem;margin:0 .5rem 0 .25rem;font-size:1.25rem}.star{min-width:3.2rem;height:3.2rem;font-size:1.75rem}#q,#shut,#lucky{min-height:3rem}.mini{min-height:3rem;padding:5px 16px}}
+@media (max-width:480px){body{padding:12px 10px 60px}#q{flex-basis:100px}#shut,#lucky{padding:8px}#shut{min-width:6.3em}.s1 #q,.s2 #q{flex-basis:100%}.s1 #shut,.s2 #shut,.s1 #lucky,.s2 #lucky{flex:1}.folder .folder{margin-left:12px}.folder h2{font-size:1.25rem}.folder .folder h2{font-size:1.05rem}}
 /* On short screens (a phone held sideways) the search bar scrolls away instead of sticking */
 @media (max-height:520px){#tools{position:static}}
 [hidden]{display:none!important}
@@ -116,6 +125,8 @@ footer a{color:inherit}
 <div id="note">Preview mode: open in a web browser for search and favorite stars.</div>
 <div id="count" role="status"></div>
 <div id="lore"></div>
+<button id="fontbtn" type="button" aria-label="Font settings" aria-expanded="false" hidden>A<span>Font Settings</span></button>
+<div id="sizes" role="group" aria-label="Text size" hidden><button type="button" style="font-size:16px" aria-label="Regular text">A</button><button type="button" style="font-size:22px" aria-label="Large text">A</button><button type="button" style="font-size:29px" aria-label="Largest text">A</button></div>
 <button id="handbtn" type="button" aria-label="Play today&#x27;s hand" hidden><svg viewBox="0 0 44 56" aria-hidden="true"><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" transform="rotate(-12 22 28)"/><rect x="5" y="5" width="34" height="46" rx="4" fill="#26241f" stroke="#b59d68" stroke-width="1.5"/><path fill="#b59d68" transform="translate(9.5 14) scale(.25)" d="M50 10C50 10 14 40 14 62c0 13 9 21 20 21 6 0 11-2 14-7-1 8-4 13-9 16h22c-5-3-8-8-9-16 3 5 8 7 14 7 11 0 20-8 20-21C86 40 50 10 50 10z"/></svg><span>Play today&#x27;s hand</span></button></header>
 <div id="tools" role="search" hidden><input id="q" type="search" placeholder="Search games" aria-label="Search games, descriptions and categories" autocomplete="off" spellcheck="false" enterkeyhint="search"><a id="lucky" title="Open a random game">Random</a><button id="shut" type="button">Expand all</button></div>
 <main>
@@ -1140,7 +1151,7 @@ footer a{color:inherit}
 </footer>
 <script>
 (function(){
-var FAV='almanac-favorites',DAY='almanac-played',OPEN='almanac-favorites-open',LOG='almanac-log';
+var SIZE='almanac-size',FAV='almanac-favorites',DAY='almanac-played',OPEN='almanac-favorites-open',LOG='almanac-log';
 function all(el,s){return [].slice.call(el.querySelectorAll(s))}
 function link(r){return r.querySelector('a').getAttribute('href')}
 function read(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){}}
@@ -1272,7 +1283,7 @@ document.addEventListener('click',function(e){if(!e.target.closest('.help'))hide
 document.addEventListener('auxclick',function(e){if(e.button===1)mark(e)});
 // "/" jumps to search, Escape clears it, Enter puts a phone's keyboard away
 document.addEventListener('keydown',function(e){
- if(e.key==='Escape'){hide();if(e.target===q&&q.value){q.value='';filter()}}
+ if(e.key==='Escape'){hide();menu(false);if(e.target===q&&q.value){q.value='';filter()}}
  else if(e.key==='/'&&e.target!==q&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();q.focus();q.select()}
  else if(e.key==='Enter'&&e.target===q){if(!hover)q.blur();
   // On a computer, Enter opens the first match, like a launcher
@@ -1280,6 +1291,14 @@ document.addEventListener('keydown',function(e){
 // Coming back to the tab re-reads the day, so yesterday's check marks clear themselves
 document.addEventListener('visibilitychange',function(){if(!document.hidden){today();paint()}});
 
+// Font settings: three text sizes; everything is sized in rem, so cards and buttons grow with the text
+var fontbtn=document.getElementById('fontbtn'),sizes=document.getElementById('sizes'),sizeBtns=all(sizes,'button');
+function resize(n){document.documentElement.className=n?'s'+n:'';sizeBtns.forEach(function(b,i){b.setAttribute('aria-pressed',i===n)})}
+function menu(open){sizes.hidden=!open;fontbtn.setAttribute('aria-expanded',open)}
+resize(+read(SIZE)||0);
+fontbtn.addEventListener('click',function(){menu(sizes.hidden)});
+sizeBtns.forEach(function(b,i){b.addEventListener('click',function(){resize(i);write(SIZE,i)})});
+document.addEventListener('click',function(e){if(!e.target.closest('#fontbtn,#sizes'))menu(false)});
 // Today's Hand opens over the page from the card icon; a click anywhere but on a card (or Redeal) closes it
 var hand=document.getElementById('hand'),handbtn=document.getElementById('handbtn'),ledger=document.getElementById('ledger');
 handbtn.addEventListener('click',function(){if(hand.showModal)hand.showModal();else hand.setAttribute('open','')});
@@ -1299,7 +1318,7 @@ function adopt(){var m=/^#favs=([\w.]*)$/.exec(location.hash);if(!m)return;var i
  if(got.length&&got.slice().sort().join()!==favs.slice().sort().join()&&window.confirm('Replace your '+favs.length+' favorites with the '+got.length+' in this link?')){favs=got;write(FAV,favs)}}
 
 window.addEventListener('hashchange',function(){adopt();drawFavs();paint()});
-today();adopt();rows.forEach(wire);tools.hidden=handbtn.hidden=ledger.hidden=false;document.getElementById('note').remove();
+today();adopt();rows.forEach(wire);tools.hidden=handbtn.hidden=fontbtn.hidden=ledger.hidden=false;document.getElementById('note').remove();
 drawFavs();paint();filter();label();
 })();
 </script>
